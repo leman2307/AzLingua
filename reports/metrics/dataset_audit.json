@@ -1,0 +1,243 @@
+{
+  "revisions": {
+    "localdoc_sentiment": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
+    "hajili_reviews": "f8c36568a4981146d690f35ba448847108f097ea"
+  },
+  "splits": {
+    "localdoc_sentiment/train": {
+      "rows": 42000,
+      "nulls": {
+        "text": 0,
+        "labels": 0
+      },
+      "empty_or_whitespace_non_null": 0,
+      "blank_or_missing_text": 0,
+      "invalid_or_missing_labels": 0,
+      "duplicate_full_rows_extra": 215,
+      "classes_all_rows": {
+        "negative": 14000,
+        "neutral": 14000,
+        "positive": 14000
+      },
+      "original_values": {
+        "neutral": 14000,
+        "negative": 14000,
+        "positive": 14000
+      },
+      "valid_rows": 42000,
+      "length_chars": {
+        "min": 14,
+        "median": 73.0,
+        "mean": 108.77,
+        "p95": 292.0,
+        "max": 4599
+      },
+      "rows_with_az_char": 36000,
+      "exact": {
+        "unique_texts": 41756,
+        "extra_occurrences": 244,
+        "conflicting_texts": 29,
+        "rows_in_conflicts": 66,
+        "unique_consistent_texts": 41727,
+        "unique_consistent_classes": {
+          "negative": 13949,
+          "neutral": 13839,
+          "positive": 13939
+        }
+      },
+      "normalized": {
+        "unique_texts": 41752,
+        "extra_occurrences": 248,
+        "conflicting_texts": 29,
+        "rows_in_conflicts": 66,
+        "unique_consistent_texts": 41723,
+        "unique_consistent_classes": {
+          "negative": 13949,
+          "neutral": 13838,
+          "positive": 13936
+        }
+      }
+    },
+    "hajili_reviews/train": {
+      "rows": 127537,
+      "nulls": {
+        "content": 0,
+        "score": 0,
+        "upvotes": 0
+      },
+      "empty_or_whitespace_non_null": 3,
+      "blank_or_missing_text": 3,
+      "invalid_or_missing_labels": 0,
+      "duplicate_full_rows_extra": 59379,
+      "classes_all_rows": {
+        "negative": 16396,
+        "neutral": 2763,
+        "positive": 108378
+      },
+      "original_values": {
+        "5": 103778,
+        "1": 14448,
+        "4": 4600,
+        "3": 2763,
+        "2": 1948
+      },
+      "valid_rows": 127534,
+      "length_chars": {
+        "min": 1,
+        "median": 10.0,
+        "mean": 30.39,
+        "p95": 125.0,
+        "max": 1987
+      },
+      "rows_with_az_char": 70786,
+      "exact": {
+        "unique_texts": 64686,
+        "extra_occurrences": 62848,
+        "conflicting_texts": 565,
+        "rows_in_conflicts": 51471,
+        "unique_consistent_texts": 64121,
+        "unique_consistent_classes": {
+          "negative": 14597,
+          "neutral": 2220,
+          "positive": 47304
+        }
+      },
+      "normalized": {
+        "unique_texts": 62858,
+        "extra_occurrences": 64676,
+        "conflicting_texts": 526,
+        "rows_in_conflicts": 53934,
+        "unique_consistent_texts": 62332,
+        "unique_consistent_classes": {
+          "negative": 14506,
+          "neutral": 2210,
+          "positive": 45616
+        }
+      }
+    },
+    "hajili_reviews/test": {
+      "rows": 31885,
+      "nulls": {
+        "content": 0,
+        "score": 0,
+        "upvotes": 0
+      },
+      "empty_or_whitespace_non_null": 0,
+      "blank_or_missing_text": 0,
+      "invalid_or_missing_labels": 0,
+      "duplicate_full_rows_extra": 13297,
+      "classes_all_rows": {
+        "negative": 4079,
+        "neutral": 670,
+        "positive": 27136
+      },
+      "original_values": {
+        "5": 25962,
+        "1": 3618,
+        "4": 1174,
+        "3": 670,
+        "2": 461
+      },
+      "valid_rows": 31885,
+      "length_chars": {
+        "min": 1,
+        "median": 10.0,
+        "mean": 29.96,
+        "p95": 122.0,
+        "max": 748
+      },
+      "rows_with_az_char": 17720,
+      "exact": {
+        "unique_texts": 17632,
+        "extra_occurrences": 14253,
+        "conflicting_texts": 162,
+        "rows_in_conflicts": 10959,
+        "unique_consistent_texts": 17470,
+        "unique_consistent_classes": {
+          "negative": 3693,
+          "neutral": 559,
+          "positive": 13218
+        }
+      },
+      "normalized": {
+        "unique_texts": 17119,
+        "extra_occurrences": 14766,
+        "conflicting_texts": 161,
+        "rows_in_conflicts": 11604,
+        "unique_consistent_texts": 16958,
+        "unique_consistent_classes": {
+          "negative": 3665,
+          "neutral": 554,
+          "positive": 12739
+        }
+      }
+    }
+  },
+  "overlap": {
+    "hajili_train_vs_test": {
+      "exact": {
+        "shared_unique_texts": 2271,
+        "left_rows_matched": 61564,
+        "right_rows_matched": 16429,
+        "right_pct": 51.526
+      },
+      "normalized": {
+        "shared_unique_texts": 2196,
+        "left_rows_matched": 63515,
+        "right_rows_matched": 16887,
+        "right_pct": 52.962
+      }
+    },
+    "localdoc_vs_hajili_train": {
+      "exact": {
+        "shared_unique_texts": 84,
+        "left_rows_matched": 87,
+        "right_rows_matched": 108,
+        "right_pct": 0.085
+      },
+      "normalized": {
+        "shared_unique_texts": 88,
+        "left_rows_matched": 91,
+        "right_rows_matched": 117,
+        "right_pct": 0.092
+      }
+    },
+    "localdoc_vs_hajili_test": {
+      "exact": {
+        "shared_unique_texts": 14,
+        "left_rows_matched": 17,
+        "right_rows_matched": 18,
+        "right_pct": 0.056
+      },
+      "normalized": {
+        "shared_unique_texts": 16,
+        "left_rows_matched": 19,
+        "right_rows_matched": 22,
+        "right_pct": 0.069
+      }
+    },
+    "localdoc_vs_hajili_all": {
+      "exact": {
+        "shared_unique_texts": 96,
+        "left_rows_matched": 99,
+        "right_rows_matched": 126,
+        "right_pct": 0.079
+      },
+      "normalized": {
+        "shared_unique_texts": 100,
+        "left_rows_matched": 103,
+        "right_rows_matched": 139,
+        "right_pct": 0.087
+      }
+    }
+  },
+  "comparison": "NFC, Azerbaijani lowercase, collapse whitespace",
+  "az_characters": "ÇÖÜçöüĞğİıŞşƏə",
+  "rating_mapping": {
+    "1": "negative",
+    "2": "negative",
+    "3": "neutral",
+    "4": "positive",
+    "5": "positive"
+  }
+}
