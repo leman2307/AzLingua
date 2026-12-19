@@ -13,6 +13,108 @@ and deep learning models for Azerbaijani text analysis.
 Under active development.
 
 Current milestone: V1.0 — Traditional NLP
+## Getting Started
+
+### Prerequisites
+
+- Python 3.13
+- Git
+- pip
+
+The development environment has been tested on Windows 11
+with Python 3.13.3.
+
+### 1. Clone the repository
+
+```powershell
+git clone https://github.com/leman2307/AzLingua.git
+Set-Location AzLingua
+```
+
+### 2. Create a virtual environment
+
+```powershell
+py -3.13 -m venv .venv
+```
+
+### 3. Activate the environment
+
+```powershell
+.\.venv\Scripts\Activate.ps1
+```
+
+### 4. Install development dependencies
+
+```powershell
+python -m pip install --upgrade pip
+python -m pip install -r requirements/dev.txt
+```
+
+### 5. Install AzLingua
+
+```powershell
+python -m pip install -e .
+```
+
+### 6. Verify the installation
+
+```powershell
+python scripts/verify_environment.py
+```
+
+The verification script checks:
+
+- Python environment
+- Dependency compatibility
+- Editable package installation
+- Azerbaijani Unicode support
+- Random seed reproducibility
+- TF-IDF vectorization
+
+### Jupyter Notebook
+
+Open the following notebook in VS Code and select the
+project's `.venv` Python kernel.
+
+```text
+notebooks/00_environment_check.ipynb
+```
+
+## Project Structure
+
+```text
+azlingua/
+├── api/                  # REST API
+├── artifacts/            # Trained models and checkpoints
+├── configs/              # Experiment configurations
+├── dashboard/            # Interactive dashboard
+├── data/                 # Local datasets
+├── docs/                 # Technical documentation
+├── notebooks/            # Research and experiments
+├── reports/              # Evaluation results and figures
+├── requirements/         # Dependency specifications
+├── scripts/              # Development utilities
+├── src/azlingua/         # Main Python package
+├── tests/                # Automated tests
+├── pyproject.toml        # Package configuration
+└── README.md
+```
+
+## Reproducibility
+
+The project uses pinned dependency versions and a centralized
+random seed configuration.
+
+The default random seed is `42`.
+
+```python
+from azlingua.utils.seed import RANDOM_SEED, set_seed
+
+set_seed()
+```
+
+Randomized Scikit-learn estimators and data splitting operations
+should explicitly receive `random_state=RANDOM_SEED`.
 
 ## Objectives
 
