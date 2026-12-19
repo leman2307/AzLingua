@@ -1,0 +1,85 @@
+{
+    "schema_version": "1.0",
+    "datasets": {
+        "localdoc_sentiment": {
+            "name": "LocalDoc Azerbaijani Sentiments Dataset",
+            "task": "sentiment_classification",
+            "role": "primary_candidate",
+            "provider": "huggingface",
+            "repository": "LocalDoc/sentiments_dataset_azerbaijani",
+            "revision": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
+            "source_url": "https://huggingface.co/datasets/LocalDoc/sentiments_dataset_azerbaijani",
+            "language": "az",
+            "published_records": 42000,
+            "format": "parquet",
+            "license_metadata": "cc-by-nc-sa-4.0",
+            "license_status": "clarification_required",
+            "authentication_required": false,
+            "local_directory": "data/raw/localdoc_sentiment",
+            "files": [
+                {
+                    "split": "train",
+                    "remote_path": "data/train-00000-of-00001.parquet",
+                    "local_name": "train.parquet",
+                    "expected_size_bytes": 3970428
+                }
+            ],
+            "columns": {
+                "text": "text",
+                "label": "labels"
+            },
+            "label_type": "categorical",
+            "labels": [
+                "negative",
+                "neutral",
+                "positive"
+            ],
+            "quality_audit_completed": false
+        },
+        "hajili_reviews": {
+            "name": "Azerbaijani Review Sentiment Classification",
+            "task": "sentiment_classification",
+            "role": "secondary_candidate",
+            "provider": "huggingface",
+            "repository": "hajili/azerbaijani_review_sentiment_classification",
+            "revision": "f8c36568a4981146d690f35ba448847108f097ea",
+            "source_url": "https://huggingface.co/datasets/hajili/azerbaijani_review_sentiment_classification",
+            "language": "az",
+            "published_records": 159422,
+            "format": "csv",
+            "license_metadata": "mit",
+            "license_status": "provenance_review_required",
+            "authentication_required": false,
+            "local_directory": "data/raw/hajili_reviews",
+            "files": [
+                {
+                    "split": "train",
+                    "remote_path": "train.csv",
+                    "local_name": "train.csv",
+                    "expected_size_bytes": 5067870
+                },
+                {
+                    "split": "test",
+                    "remote_path": "test.csv",
+                    "local_name": "test.csv",
+                    "expected_size_bytes": 1249831
+                }
+            ],
+            "columns": {
+                "text": "content",
+                "rating": "score",
+                "upvotes": "upvotes"
+            },
+            "label_type": "rating",
+            "rating_range": [1, 5],
+            "proposed_rating_mapping": {
+                "1": "negative",
+                "2": "negative",
+                "3": "neutral",
+                "4": "positive",
+                "5": "positive"
+            },
+            "quality_audit_completed": false
+        }
+    }
+}
