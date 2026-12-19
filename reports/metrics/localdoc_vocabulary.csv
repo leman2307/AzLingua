@@ -1,0 +1,3 @@
+unit,occurrences,types,singletons,singleton_type_pct,singleton_occurrence_pct,types_used_at_most_5_times
+Unigram,645297,115244,73610,63.8732,11.4072,102173
+Bigram,603298,462042,415092,89.8386,68.8038,456431

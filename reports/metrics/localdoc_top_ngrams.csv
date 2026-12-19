@@ -1,0 +1,21 @@
+﻿unit,rank,term,occurrences
+Unigram,1,bu,9000
+Unigram,2,bir,8397
+Unigram,3,və,6985
+Unigram,4,ki,6412
+Unigram,5,də,5386
+Unigram,6,çox,4877
+Unigram,7,da,4559
+Unigram,8,o,4179
+Unigram,9,var,3886
+Unigram,10,kimi,2767
+Bigram,1,heç bir,437
+Bigram,2,ki bu,381
+Bigram,3,nə qədər,341
+Bigram,4,ona görə,312
+Bigram,5,həm də,311
+Bigram,6,və ya,309
+Bigram,7,var idi,295
+Bigram,8,çox gözəl,289
+Bigram,9,o qədər,284
+Bigram,10,bir şey,284
