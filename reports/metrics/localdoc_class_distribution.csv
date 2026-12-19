@@ -1,0 +1,4 @@
+sentiment,raw,conflict_rows,extra_repeats,retained,removed,raw_pct,retained_pct,shift_pp
+negative,14000,13,38,13949,51,33.333333,33.432399,0.099066
+neutral,14000,32,130,13838,162,33.333333,33.166359,-0.166974
+positive,14000,21,43,13936,64,33.333333,33.401242,0.067908
