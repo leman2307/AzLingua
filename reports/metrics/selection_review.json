@@ -1,0 +1,203 @@
+{
+  "source": "localdoc_sentiment",
+  "consistent_keys": 41723,
+  "classes": {
+    "negative": 13949,
+    "neutral": 13838,
+    "positive": 13936
+  },
+  "screen": {
+    "candidate_pairs_checked": 9542,
+    "pairs_at_or_above_0.95": 62,
+    "distinct_keys_in_pairs": 84,
+    "pairs_with_different_labels": 3
+  },
+  "sample_seed": 42,
+  "ai_review": {
+    "agree": 18,
+    "disagree": 3,
+    "unclear": 9
+  },
+  "readings": [
+    {
+      "id": 1,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 2,
+      "source": "positive",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 3,
+      "source": "neutral",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 4,
+      "source": "positive",
+      "reading": "positive",
+      "result": "agree"
+    },
+    {
+      "id": 5,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 6,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 7,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 8,
+      "source": "positive",
+      "reading": "neutral",
+      "result": "disagree"
+    },
+    {
+      "id": 9,
+      "source": "positive",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 10,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 11,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 12,
+      "source": "positive",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 13,
+      "source": "positive",
+      "reading": "positive",
+      "result": "agree"
+    },
+    {
+      "id": 14,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 15,
+      "source": "negative",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 16,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 17,
+      "source": "positive",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 18,
+      "source": "negative",
+      "reading": "neutral",
+      "result": "disagree"
+    },
+    {
+      "id": 19,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 20,
+      "source": "positive",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 21,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 22,
+      "source": "positive",
+      "reading": "negative",
+      "result": "disagree"
+    },
+    {
+      "id": 23,
+      "source": "positive",
+      "reading": "positive",
+      "result": "agree"
+    },
+    {
+      "id": 24,
+      "source": "negative",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 25,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 26,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 27,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    },
+    {
+      "id": 28,
+      "source": "neutral",
+      "reading": null,
+      "result": "unclear"
+    },
+    {
+      "id": 29,
+      "source": "negative",
+      "reading": "negative",
+      "result": "agree"
+    },
+    {
+      "id": 30,
+      "source": "neutral",
+      "reading": "neutral",
+      "result": "agree"
+    }
+  ]
+}

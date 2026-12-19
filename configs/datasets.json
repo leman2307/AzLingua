@@ -4,7 +4,7 @@
         "localdoc_sentiment": {
             "name": "LocalDoc Azerbaijani Sentiments Dataset",
             "task": "sentiment_classification",
-            "role": "primary_candidate",
+            "role": "primary_research",
             "provider": "huggingface",
             "repository": "LocalDoc/sentiments_dataset_azerbaijani",
             "revision": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
@@ -35,12 +35,13 @@
                 "neutral",
                 "positive"
             ],
-            "quality_audit_completed": false
+            "quality_audit_completed": true,
+            "audit_report": "reports/metrics/dataset_audit.json"
         },
         "hajili_reviews": {
             "name": "Azerbaijani Review Sentiment Classification",
             "task": "sentiment_classification",
-            "role": "secondary_candidate",
+            "role": "external_evaluation_candidate",
             "provider": "huggingface",
             "repository": "hajili/azerbaijani_review_sentiment_classification",
             "revision": "f8c36568a4981146d690f35ba448847108f097ea",
@@ -85,7 +86,8 @@
                 "4": "positive",
                 "5": "positive"
             },
-            "quality_audit_completed": false
+            "quality_audit_completed": true,
+            "audit_report": "reports/metrics/dataset_audit.json"
         }
     }
 }

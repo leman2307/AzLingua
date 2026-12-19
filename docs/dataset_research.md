@@ -62,14 +62,13 @@ https://huggingface.co/datasets/LocalDoc/sentiments_dataset_azerbaijani
 ### Limitations and Open Questions
 
 - Annotation methodology requires investigation.
-- Class distribution has not been independently measured.
-- Duplicate and conflicting labels require verification.
+- Class counts are recorded in the audit report.
+- Duplicate and conflicting labels were measured in the audit.
 - License metadata and dataset description are inconsistent.
 
 ### Research Status
 
-Primary candidate for sentiment classification.
-Final selection is pending licensing and quality verification.
+Selected for preprocessing research. License clarification remains open.
 
 ## Candidate 2 — Azerbaijani Review Sentiment Classification
 
@@ -108,8 +107,8 @@ https://huggingface.co/datasets/hajili/azerbaijani_review_sentiment_classificati
 
 - Sentiment labels must be derived from ratings.
 - Three-star reviews may express mixed sentiment.
-- Class imbalance requires investigation.
-- Duplicate and contradictory reviews require verification.
+- The audit confirmed substantial class imbalance.
+- The audit confirmed overlap and contradictory reviews.
 - Dataset provenance requires further investigation.
 
 ### Research Status
@@ -137,11 +136,6 @@ potential cross-domain evaluation.
 
 ## Current Status
 
-Dataset discovery completed.
-
-All dataset sizes and schema descriptions are based on
-published source metadata.
-
-Independent data quality measurements are pending.
-
-No model training has been performed.
+Phase 2 selected LocalDoc for preprocessing research. See the
+[quality audit](dataset_audit.md) and [selection decision](dataset_selection.md).
+License clarification remains open. No model training has been performed.
