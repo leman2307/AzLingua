@@ -21,7 +21,8 @@
                     "split": "train",
                     "remote_path": "data/train-00000-of-00001.parquet",
                     "local_name": "train.parquet",
-                    "expected_size_bytes": 3970428
+                    "expected_size_bytes": 3970428,
+                    "sha256": "5768a656441bc3bc67b4dcdad45642270e3d878b79e3a70202bafd6ebe30b385"
                 }
             ],
             "columns": {
@@ -56,13 +57,15 @@
                     "split": "train",
                     "remote_path": "train.csv",
                     "local_name": "train.csv",
-                    "expected_size_bytes": 5067870
+                    "expected_size_bytes": 5067870,
+                    "sha256": "378c3739b9a4e580ca1c0a79e3ddf8905f6d9fb3ec6a17feb94b0e73989100cc"
                 },
                 {
                     "split": "test",
                     "remote_path": "test.csv",
                     "local_name": "test.csv",
-                    "expected_size_bytes": 1249831
+                    "expected_size_bytes": 1249831,
+                    "sha256": "fb979215cfbae86ddab8054a3eb781018f3f4eefb91b60dffcc00d1b2a379ee2"
                 }
             ],
             "columns": {
@@ -71,7 +74,10 @@
                 "upvotes": "upvotes"
             },
             "label_type": "rating",
-            "rating_range": [1, 5],
+            "rating_range": [
+                1,
+                5
+            ],
             "proposed_rating_mapping": {
                 "1": "negative",
                 "2": "negative",

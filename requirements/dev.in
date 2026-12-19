@@ -9,3 +9,6 @@ nbformat
 
 # Interactive notebook widgets
 ipywidgets
+
+# Parquet support
+pyarrow
