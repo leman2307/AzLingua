@@ -1,0 +1,11 @@
+# Core machine learning dependencies
+-r base.txt
+
+# Jupyter kernel
+ipykernel
+
+# Notebook format support
+nbformat
+
+# Interactive notebook widgets
+ipywidgets
