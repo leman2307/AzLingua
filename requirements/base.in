@@ -1,0 +1,19 @@
+# Numerical computing
+numpy
+scipy
+
+# Data manipulation
+pandas
+
+# Data visualization
+matplotlib
+seaborn
+
+# Traditional machine learning
+scikit-learn
+
+# Model serialization
+joblib
+
+# Progress tracking
+tqdm
