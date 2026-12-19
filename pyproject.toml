@@ -1,0 +1,72 @@
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
+
+
+[project]
+name = "azlingua"
+dynamic = ["version", "dependencies"]
+description = "Azerbaijani Language Intelligence System"
+readme = "README.md"
+requires-python = ">=3.13"
+
+keywords = [
+    "nlp",
+    "azerbaijani",
+    "sentiment-analysis",
+    "text-classification",
+    "machine-learning",
+    "deep-learning",
+    "transformers",
+]
+
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Linguistic",
+]
+
+
+[project.urls]
+Homepage = "https://github.com/leman2307/AzLingua"
+Repository = "https://github.com/leman2307/AzLingua"
+Issues = "https://github.com/leman2307/AzLingua/issues"
+
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["azlingua*"]
+namespaces = false
+
+
+[tool.setuptools.dynamic]
+version = {attr = "azlingua.__version__"}
+dependencies = {file = ["requirements/base.in"]}
+
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+addopts = "-ra"
+
+
+[tool.ruff]
+line-length = 88
+target-version = "py313"
+src = ["src"]
+
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
