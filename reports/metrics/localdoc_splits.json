@@ -1,0 +1,49 @@
+{
+  "dataset": "localdoc_sentiment/train",
+  "revision": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
+  "seed": 42,
+  "target_fractions": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "method": "Shuffle groups per class and cut at nearest cumulative row counts",
+  "assignment_sha256": "842178bc25cdd6c943edb3fe9a2b63309b1cefd2b14e2bf3f8619219e18ec2a1",
+  "rows": 41723,
+  "groups": 41671,
+  "review_exclusion_rows": 30,
+  "mixed_label_rows": 6,
+  "train_only_rows": 36,
+  "splits": {
+    "train": {
+      "rows": 33378,
+      "percent": 79.999,
+      "groups": 33334,
+      "classes": {
+        "negative": 11159,
+        "neutral": 11070,
+        "positive": 11149
+      }
+    },
+    "validation": {
+      "rows": 4172,
+      "percent": 9.9993,
+      "groups": 4169,
+      "classes": {
+        "negative": 1395,
+        "neutral": 1384,
+        "positive": 1393
+      }
+    },
+    "test": {
+      "rows": 4173,
+      "percent": 10.0017,
+      "groups": 4168,
+      "classes": {
+        "negative": 1395,
+        "neutral": 1384,
+        "positive": 1394
+      }
+    }
+  }
+}

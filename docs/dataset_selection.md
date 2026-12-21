@@ -112,8 +112,36 @@ so the pipeline keeps all texts and labels and flags these groups with
 
 The pipeline sets `exclude_from_test` for every member of a group containing
 a manually reviewed text. On this snapshot the 30 reviewed texts account for
-all 30 flagged rows. The split step must enforce this flag and keep groups
-intact. No train, validation or test partitions have been created yet.
+all 30 flagged rows.
+
+## Group-aware train, validation and test splits
+
+The [split report](../reports/metrics/localdoc_splits.json) records the
+80/10/10 split of the retained LocalDoc training snapshot. These partitions
+are specific to AzLingua.
+
+| Split | Texts | Groups | Negative | Neutral | Positive |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Train | 33,378 | 33,334 | 11,159 | 11,070 | 11,149 |
+| Validation | 4,172 | 4,169 | 1,395 | 1,384 | 1,393 |
+| Test | 4,173 | 4,168 | 1,395 | 1,384 | 1,394 |
+| Total | 41,723 | 41,671 | 13,949 | 13,838 | 13,936 |
+
+![Split sizes and sentiment proportions for each partition](../reports/figures/localdoc_split_distribution.png)
+
+Training includes all 30 manually reviewed texts and the six texts from
+the three mixed-label groups reviewed before splitting. These 36 records
+retain their source labels and are excluded from validation and testing.
+
+For each sentiment class, the splitter shuffles the remaining groups with
+a seeded NumPy generator (seed 42). It selects whole groups nearest to 10%
+of the class total for testing, then extends the selection to 20% for the
+combined test and validation sets. All remaining groups go to training.
+Each class must be within 0.5 percentage points of its target in each split.
+
+The integration tests verified that no detected group spans multiple splits.
+The separate leakage audit is still pending. Use validation for model selection
+and reserve the test set for final evaluation.
 
 ### Reproduce and verify
 
@@ -123,7 +151,10 @@ environment available, run
 ```powershell
 python scripts/deduplicate_localdoc.py
 python scripts/group_near_duplicates.py
+python scripts/export_localdoc_splits.py
+python scripts/plot_split_distribution.py
 python -m unittest discover -s tests/unit -v
+python -m unittest discover -s tests/integration -v
 ```
 
 The grouping script checks the retained rows, sample fingerprint and archived
@@ -131,17 +162,21 @@ screening counts. It verifies both Parquet files after writing and keeps
 `grouped.parquet` and `near_duplicate_pairs.parquet` under
 `data/interim/localdoc/` locally. Only aggregate statistics go into the report.
 
+The exporter verifies the grouping against the pinned snapshot and checks
+each Parquet file after writing. The local files are `train.parquet`,
+`validation.parquet` and `test.parquet` under `data/processed/localdoc/`.
+The report includes a SHA-256 fingerprint of the source ID, group ID and
+split assignments sorted by source ID. The integration tests recompute it
+from the exported partitions. The figure uses only aggregate counts.
+
 ## Phase 3 handoff
 
-1. Keep the pinned raw files immutable. Retain text and a separate comparison key.
-2. Quarantine the 29 conflicting key groups (66 rows). Keep one representative
-   per remaining exact normalized key with its source ID.
-3. Review mixed-label groups before splitting. Keep connected variants together.
-   Keep the reviewed sample groups out of the final test set. Check group
-   disjointness across train, validation and test before feature extraction.
-4. Preserve Azerbaijani letters, emoji and negation. Fit learned transformations
+1. Keep the pinned raw files immutable and reuse the same split assignments.
+2. Complete the leakage audit before feature extraction. Check for missed
+   near matches across partitions and document any residual overlap.
+3. Preserve Azerbaijani letters, emoji and negation. Fit learned transformations
    on training data only. Use model-specific text processing.
-5. For any external evaluation, exclude shared keys across sources, review the
+4. For any external evaluation, exclude shared keys across sources, review the
    rating mapping and assess duplicates. Never tune on external evaluation data.
 
 ## Open questions
