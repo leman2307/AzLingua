@@ -1,0 +1,19 @@
+{
+  "dataset": "localdoc_sentiment/train",
+  "revision": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
+  "source_id": "zero-based raw row position",
+  "comparison": "NFC, Azerbaijani lowercase, collapsed whitespace",
+  "raw_rows": 42000,
+  "rows": {
+    "retained": 41723,
+    "duplicates": 211,
+    "conflicts": 66
+  },
+  "conflict_groups": 29,
+  "retained_classes": {
+    "negative": 13949,
+    "positive": 13936,
+    "neutral": 13838
+  },
+  "near_duplicates_processed": false
+}
