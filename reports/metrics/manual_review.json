@@ -1,0 +1,33 @@
+{
+  "source": "localdoc_sentiment",
+  "method": "manual review against source labels",
+  "sample_sha256": "e7bbe9c93f806b1330cdb6a7b6d839026d6099fe9c7733e91805e23945e26689",
+  "sample_seed": 42,
+  "presentation_seed": 2201,
+  "total": 30,
+  "agreed": 11,
+  "disagreed": 6,
+  "uncertain": 13,
+  "coverage_pct": 56.67,
+  "agreement_pct_among_decided": 64.71,
+  "source_by_reviewer": {
+    "negative": {
+      "positive": 0,
+      "negative": 5,
+      "neutral": 2,
+      "uncertain": 3
+    },
+    "neutral": {
+      "positive": 1,
+      "negative": 1,
+      "neutral": 2,
+      "uncertain": 6
+    },
+    "positive": {
+      "positive": 4,
+      "negative": 0,
+      "neutral": 2,
+      "uncertain": 4
+    }
+  }
+}

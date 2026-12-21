@@ -1,5 +1,6 @@
 """Reproduce Phase 2 screening. Never save review text in the report."""
 import argparse
+import hashlib
 import json
 import random
 from difflib import SequenceMatcher
@@ -27,12 +28,6 @@ def prepare(root):
     return rows.set_index("key"), sample
 
 
-# Single AI reviewer, text only, recorded before revealing the source labels.
-# N = negative, Z = neutral, P = positive, ? = unclear or mixed.
-READINGS = "N??PZZZZ?N" "Z?PZ?N?ZN?" "ZNP?NNZ?NZ"
-LABELS = {"N": "negative", "Z": "neutral", "P": "positive"}
-
-
 def screen(rows):
     """High-similarity candidates, not exhaustive duplicate identification."""
     candidates = set()
@@ -58,38 +53,93 @@ def screen(rows):
     }
 
 
+ROOT = Path(__file__).resolve().parents[1]
+CHOICES = {"p": "positive", "n": "negative", "z": "neutral", "u": "uncertain"}
+PRESENTATION_SEED = 2201
+PILOT_HASH = "3c1c3173a4ed0aad4c7d34a4248b733db9277e29084a85a4c087f68305f065a5"
+
+
+def review_items(root):
+    rows, sample = prepare(root)
+    if hashlib.sha256("\n".join(sample).encode()).hexdigest() != PILOT_HASH:
+        raise ValueError("Sample changed. Check the dataset and sampling code.")
+    random.Random(PRESENTATION_SEED).shuffle(sample)
+    fingerprint = hashlib.sha256(json.dumps(sample).encode()).hexdigest()
+    return rows.loc[sample], fingerprint
+
+
+def load_answers(path, fingerprint, size):
+    if not path.exists():
+        return {}
+    saved = json.loads(path.read_text(encoding="utf-8"))
+    if saved.get("sample") != fingerprint:
+        raise ValueError("Answers belong to a different sample.")
+    answers = saved["answers"]
+    if not isinstance(answers, dict) or not set(answers) <= {
+        str(i) for i in range(1, size + 1)
+    } or any(v not in CHOICES.values() for v in answers.values()):
+        raise ValueError("Invalid item number or answer.")
+    return answers
+
+
+def save_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    temp = path.with_suffix(".tmp")
+    temp.write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    temp.replace(path)
+
+
+def score(root):
+    items, fingerprint = review_items(root)
+    size = len(items)
+    answers = load_answers(root / "data/interim/manual_review/answers.json", fingerprint, size)
+    if len(answers) != size:
+        raise ValueError(f"Review incomplete ({len(answers)}/{size}). Resume the review.")
+    table = {label: dict.fromkeys(CHOICES.values(), 0) for label in audit.CLASSES}
+    for i, source in enumerate(items["label"], 1):
+        table[source][answers[str(i)]] += 1
+    matches = sum(table[label][label] for label in table)
+    uncertain = sum(row["uncertain"] for row in table.values())
+    certain = size - uncertain
+    return {
+        "source": "localdoc_sentiment",
+        "method": "manual review against source labels",
+        "sample_sha256": fingerprint,
+        "sample_seed": 42,
+        "presentation_seed": PRESENTATION_SEED,
+        "total": size,
+        "agreed": matches,
+        "disagreed": certain - matches,
+        "uncertain": uncertain,
+        "coverage_pct": round(100 * certain / size, 2),
+        "agreement_pct_among_decided": round(100 * matches / certain, 2) if certain else None,
+        "source_by_reviewer": table,
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[1])
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--score", action="store_true", help="Score completed manual answers")
     parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    rows, sample = prepare(args.root)
-    import hashlib
-    digest = hashlib.sha256("\n".join(sample).encode()).hexdigest()
-    if digest != "3c1c3173a4ed0aad4c7d34a4248b733db9277e29084a85a4c087f68305f065a5":
-        raise ValueError("Sample changed. Do not reuse the recorded readings.")
-    review = []
-    for i, (key, code) in enumerate(zip(sample, READINGS, strict=True), 1):
-        source = rows.at[key, "label"]
-        result = "unclear" if code == "?" else (
-            "agree" if LABELS[code] == source else "disagree"
-        )
-        review.append({"id": i, "source": source, "reading": LABELS.get(code), "result": result})
-    totals = {r: sum(x["result"] == r for x in review)
-              for r in ("agree", "disagree", "unclear")}
-    report = {
-        "source": "localdoc_sentiment",
-        "consistent_keys": len(rows),
-        "classes": audit.counts(rows["label"]),
-        "screen": screen(rows),
-        "sample_seed": 42,
-        "ai_review": totals,
-        "readings": review,
-    }
-    path = args.output or args.root / "reports/metrics/selection_review.json"
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
-    print(report["classes"], report["screen"], totals)
+    if args.score:
+        report = score(args.root)
+        name = "manual_review.json"
+    else:
+        rows, _ = prepare(args.root)
+        report = {
+            "source": "localdoc_sentiment",
+            "consistent_keys": len(rows),
+            "classes": audit.counts(rows["label"]),
+            "screen": screen(rows),
+        }
+        name = "selection_screen.json"
+    path = args.output or args.root / "reports/metrics" / name
+    if path.resolve() == (args.root / "reports/metrics/selection_review.json").resolve():
+        raise ValueError("The pilot report is archived. Choose another output path.")
+    save_json(path, report)
+    print(json.dumps(report, indent=2))
     print("Saved", path)
 
 

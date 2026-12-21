@@ -16,24 +16,75 @@ are 13,949 negative, 13,838 neutral and 13,936 positive. These counts precede
 similarity review. No raw rows were deleted. The review dataset has star-based
 proxy labels and 52.962% normalized test-row overlap with its training split.
 
-Run 'python scripts/review_selection.py' from the root to regenerate the
-[screening results](../reports/metrics/selection_review.json) with Python 3.13.
-The script checks the LocalDoc snapshot and sample order. It replays recorded
-judgments and does not independently annotate the data.
+## Manual sentiment review
 
-### Label review
+One reviewer assessed all 30 LocalDoc texts. The reviewer assigned a definite
+class to 17 of 30 texts (56.67% coverage). Of those 17 decisions, 11 matched
+the source label (64.71% agreement) and 6 differed. The other 13 texts were
+marked uncertain and excluded from the agreement denominator.
 
-A single AI reviewer read a shuffled sample of ten distinct consistent texts
-per source class, drawn from sorted comparison keys with seed 42. Source labels
-were hidden during reading. The reviewer considered expressed sentiment, treated
-factual accounts as neutral, and marked mixed or context-dependent cases unclear.
-Among 30 texts, 18 readings agreed, 3 differed and 9 were unclear. Disagreements
-included an advertisement, a report of a collision and a reversal of an
-initially positive outcome. This is a small diagnostic sample, not an estimate
-of dataset accuracy or human inter-annotator agreement. Keep original labels.
-Reserve reviewed examples and their groups for development only.
+| Source label | Chose negative | Chose neutral | Chose positive | Uncertain | Total |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Negative | 5 | 2 | 0 | 3 | 10 |
+| Neutral | 1 | 2 | 1 | 6 | 10 |
+| Positive | 0 | 2 | 4 | 4 | 10 |
+| **Total** | **6** | **6** | **5** | **13** | **30** |
 
-### Near-duplicate screening
+Uncertainty was most frequent among texts labeled neutral (6 of 10).
+Four of the six disagreements involved a positive or negative source label
+that the reviewer judged neutral. A useful follow-up is to distinguish
+the author's expressed opinion from the tone of a reported event.
+
+The [aggregate report](../reports/metrics/manual_review.json) summarizes
+one small, class-balanced sample. It cannot establish corpus-wide label
+accuracy, model performance or agreement between independent human reviewers.
+The review did not change any source labels.
+
+### Sampling and annotation
+
+The sampler selected 10 distinct, label-consistent keys per class from sorted
+keys using seed 42. A second shuffle with seed 2201 changed the presentation
+order. The terminal displayed each original text without its source label,
+earlier readings or item-level scores. The earlier pilot covered the same
+items, so prior exposure could have influenced judgments. Keep reviewed items
+and their near-duplicate groups out of the final test set.
+
+### Running a review
+
+From the repository root, use the development environment to run
+
+```powershell
+python scripts/generate_review_sample.py
+```
+
+Judge the author's expressed sentiment. Choose P for positive, N for negative,
+Z for neutral or U for uncertain. Use neutral for factual statements without
+an expressed opinion. Use uncertain for mixed sentiment, unclear sarcasm or
+missing context. Press Q to pause and run the same command to resume.
+
+The tool saves item numbers, choices and a sample fingerprint locally in
+`data/interim/manual_review/answers.json`. Git ignores this file. Once all 30
+items have been assessed, run
+
+```powershell
+python scripts/review_selection.py --score
+```
+
+Scoring requires the matching local answers. A fresh clone can reproduce the
+sample, but a new reviewer may reach different decisions. If every answer is
+uncertain, agreement is undefined. Use `--output` with a separate path for
+another review to preserve the published aggregate.
+
+### Earlier pilot
+
+The [archived pilot](../reports/metrics/selection_review.json) records one
+AI-assisted review (18 agreements, 3 disagreements, 9 unclear). Manual scoring
+does not use those answers. The original report stays unchanged.
+
+Run `python scripts/review_selection.py` without flags to reproduce the
+near-duplicate screen in `reports/metrics/selection_screen.json`.
+
+## Near-duplicate screening
 
 Compare adjacent sorted keys in forward and reversed order when both texts
 have at least 30 characters and share a 12-character prefix or suffix in the
@@ -61,6 +112,6 @@ The [pinned dataset card](https://huggingface.co/datasets/LocalDoc/sentiments_da
 lists CC BY-NC-SA 4.0 in metadata. Its description names CC BY-NC 4.0 and
 also describes an adaptation restriction inconsistent with both standard
 licenses. Confirm the intended terms with the publisher before training and
-separately assess release rights. The original collection process and human
+separately assess release rights. The original collection process and overall
 annotation quality remain unverified. The audit flag records completion of
 the automated checks only.
