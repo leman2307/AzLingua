@@ -1,0 +1,29 @@
+{
+  "dataset": "localdoc_sentiment/train",
+  "revision": "959dc4eb949873728cb4ce43c1b4a14d4dc32239",
+  "method": "Adjacent prefix/suffix screening, SequenceMatcher, connected components",
+  "min_text_length": 30,
+  "block_length": 12,
+  "similarity_threshold": 0.95,
+  "autojunk": false,
+  "screen": {
+    "candidate_pairs_checked": 9542,
+    "pairs_at_or_above_0.95": 62,
+    "distinct_keys_in_pairs": 84,
+    "pairs_with_different_labels": 3
+  },
+  "rows": 41723,
+  "groups": 41671,
+  "singleton_groups": 41639,
+  "near_duplicate_groups": 32,
+  "mixed_label_groups": 3,
+  "group_size_distribution": {
+    "1": 41639,
+    "2": 26,
+    "3": 2,
+    "5": 2,
+    "8": 2
+  },
+  "reviewed_rows": 30,
+  "excluded_from_test": 30
+}

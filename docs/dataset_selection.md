@@ -84,21 +84,59 @@ does not use those answers. The original report stays unchanged.
 Run `python scripts/review_selection.py` without flags to reproduce the
 near-duplicate screen in `reports/metrics/selection_screen.json`.
 
-## Near-duplicate screening
+## Near-duplicate grouping
 
-Compare adjacent sorted keys in forward and reversed order when both texts
-have at least 30 characters and share a 12-character prefix or suffix in the
-respective order. Score candidate pairs with SequenceMatcher, autojunk disabled.
-Of 9,542 candidates, 62 pairs reached 0.95 similarity, covering 84 keys.
-Three pairs had different labels. This heuristic misses some variants and can
-flag legitimate differences such as negation. No pair was deleted.
+The [grouping report](../reports/metrics/localdoc_near_duplicates.json)
+covers all 41,723 retained records. The screen compares adjacent keys in
+forward and reverse-character sort order. Both keys must have at least
+30 characters and share a 12-character prefix or suffix in the corresponding
+order. Of 9,542 candidate pairs, 62 scored at least 0.95 with
+`SequenceMatcher(autojunk=False)`. Three pairs had different source labels.
+
+Each match connects two records. If A matches B and B matches C, all three
+share a group even if A and C do not match directly. The smallest source ID
+in each connected component serves as its stable `group_id`.
+
+| Records per group | Groups |
+| ---: | ---: |
+| 1 | 41,639 |
+| 2 | 26 |
+| 3 | 2 |
+| 5 | 2 |
+| 8 | 2 |
+
+Of 41,671 groups, 32 contain multiple records (84 texts in total).
+Three groups contain different labels. A small edit can reverse sentiment,
+so the pipeline keeps all texts and labels and flags these groups with
+`has_mixed_labels`. The screen can miss short texts and non-adjacent variants.
+
+The pipeline sets `exclude_from_test` for every member of a group containing
+a manually reviewed text. On this snapshot the 30 reviewed texts account for
+all 30 flagged rows. The split step must enforce this flag and keep groups
+intact. No train, validation or test partitions have been created yet.
+
+### Reproduce and verify
+
+From the repository root with the pinned raw snapshot and development
+environment available, run
+
+```powershell
+python scripts/deduplicate_localdoc.py
+python scripts/group_near_duplicates.py
+python -m unittest discover -s tests/unit -v
+```
+
+The grouping script checks the retained rows, sample fingerprint and archived
+screening counts. It verifies both Parquet files after writing and keeps
+`grouped.parquet` and `near_duplicate_pairs.parquet` under
+`data/interim/localdoc/` locally. Only aggregate statistics go into the report.
 
 ## Phase 3 handoff
 
 1. Keep the pinned raw files immutable. Retain text and a separate comparison key.
 2. Quarantine the 29 conflicting key groups (66 rows). Keep one representative
    per remaining exact normalized key with its source ID.
-3. Review near matches before splitting. Group connected variants together.
+3. Review mixed-label groups before splitting. Keep connected variants together.
    Keep the reviewed sample groups out of the final test set. Check group
    disjointness across train, validation and test before feature extraction.
 4. Preserve Azerbaijani letters, emoji and negation. Fit learned transformations
