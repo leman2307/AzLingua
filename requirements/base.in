@@ -17,3 +17,6 @@ joblib
 
 # Progress tracking
 tqdm
+
+# Unicode emoji sequences
+emoji

@@ -1,0 +1,57 @@
+{
+  "dataset": "localdoc_sentiment/train",
+  "rows": 42000,
+  "emoji_package": "2.16.0",
+  "row_counts": {
+    "emoji": 19,
+    "cue": 6172,
+    "both": 4,
+    "emoji_sequence_changes": 0
+  },
+  "emoji_occurrences": 23,
+  "distinct_emoji_sequences": 7,
+  "cue_occurrences": 8031,
+  "top_cues": [
+    [
+      "deyil",
+      1695
+    ],
+    [
+      "heç",
+      1023
+    ],
+    [
+      "yox",
+      998
+    ],
+    [
+      "yoxdur",
+      952
+    ],
+    [
+      "yoxdu",
+      671
+    ],
+    [
+      "heç bir",
+      437
+    ],
+    [
+      "olmur",
+      407
+    ],
+    [
+      "bilmirəm",
+      279
+    ],
+    [
+      "olmayıb",
+      146
+    ],
+    [
+      "heç vaxt",
+      136
+    ]
+  ],
+  "note": "Lexicon hits are candidate cues, not verified negation or sentiment."
+}

@@ -6,6 +6,7 @@ comm==0.2.3
 contourpy==1.4.0
 cycler==0.12.1
 debugpy==1.8.23
+emoji==2.16.0
 executing==2.3.0
 fastjsonschema==2.22.3
 fonttools==4.69.1
