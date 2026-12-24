@@ -10,9 +10,14 @@ and deep learning models for Azerbaijani text analysis.
 
 ## Project Status
 
-Under active development.
+**V1.0 — Traditional NLP is in development.** The sentiment pipeline includes
+[group-aware data preparation](docs/dataset_selection.md), a development
+loader, shared evaluation metrics and two TF-IDF representations.
 
-Current milestone: V1.0 — Traditional NLP
+[Run the synthetic sentiment checks](docs/sentiment_baselines.md) using
+18 Azerbaijani examples included in the repository. No dataset download is
+required. LocalDoc model training awaits clarification of the dataset terms.
+
 ## Getting Started
 
 ### Prerequisites
@@ -156,7 +161,7 @@ should explicitly receive `random_state=RANDOM_SEED`.
 | Visualization | Matplotlib, Seaborn, Plotly |
 | Backend | FastAPI |
 | Dashboard | Streamlit |
-| Testing | Pytest |
+| Testing | unittest (current), Pytest (planned) |
 | Deployment | Docker |
 
 ## Development Roadmap
@@ -184,7 +189,11 @@ Additional evaluation metrics will include:
 - Inference latency
 - Model size
 
-## Results
+## Synthetic checks
 
-Experimental results will be published after model training
-and evaluation are completed.
+On six synthetic validation sentences, word TF-IDF produced four nonzero
+vectors and character TF-IDF produced six. This checks feature coverage.
+Sentiment performance on held-out LocalDoc data has yet to be measured.
+
+See the [baseline and TF-IDF guide](docs/sentiment_baselines.md) for the
+majority-class result, feature counts, tests and interpretation.

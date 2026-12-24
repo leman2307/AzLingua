@@ -1,0 +1,115 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Feature coverage only. No sentiment predictions.",
+  "fit_split": "train",
+  "word": {
+    "ngram_range": [
+      1,
+      2
+    ],
+    "train": {
+      "shape": [
+        12,
+        68
+      ],
+      "nonzero_values": 72,
+      "nonzero_per_row": [
+        5,
+        5,
+        7,
+        7,
+        7,
+        7,
+        7,
+        5,
+        5,
+        7,
+        7,
+        3
+      ],
+      "zero_row_indices": []
+    },
+    "validation": {
+      "shape": [
+        6,
+        68
+      ],
+      "nonzero_values": 5,
+      "nonzero_per_row": [
+        0,
+        1,
+        2,
+        0,
+        1,
+        1
+      ],
+      "zero_row_indices": [
+        0,
+        3
+      ]
+    }
+  },
+  "char_wb": {
+    "ngram_range": [
+      3,
+      5
+    ],
+    "train": {
+      "shape": [
+        12,
+        520
+      ],
+      "nonzero_values": 605,
+      "nonzero_per_row": [
+        51,
+        39,
+        44,
+        60,
+        57,
+        39,
+        45,
+        27,
+        30,
+        78,
+        78,
+        57
+      ],
+      "zero_row_indices": []
+    },
+    "validation": {
+      "shape": [
+        6,
+        520
+      ],
+      "nonzero_values": 75,
+      "nonzero_per_row": [
+        5,
+        9,
+        19,
+        8,
+        24,
+        10
+      ],
+      "zero_row_indices": []
+    }
+  },
+  "char_matches_for_zero_word_rows": {
+    "0": [
+      " gə",
+      " gəl",
+      "di ",
+      "gəl",
+      "ədi"
+    ],
+    "3": [
+      "ara",
+      "azı",
+      "dən",
+      "dən ",
+      "mət",
+      "raz",
+      "razı",
+      "ən "
+    ]
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Pipeline smoke test only. Exclude from model comparisons.",
+  "evaluation_split": "validation",
+  "model": "DummyClassifier",
+  "strategy": "most_frequent",
+  "sklearn_version": "1.10.0",
+  "train_counts": {
+    "negative": 3,
+    "neutral": 3,
+    "positive": 6
+  },
+  "validation_counts": {
+    "negative": 2,
+    "neutral": 2,
+    "positive": 2
+  },
+  "prediction_counts": {
+    "negative": 0,
+    "neutral": 0,
+    "positive": 6
+  },
+  "metrics": {
+    "samples": 6,
+    "label_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "accuracy": 0.3333333333333333,
+    "macro_precision": 0.1111111111111111,
+    "macro_recall": 0.3333333333333333,
+    "macro_f1": 0.16666666666666666,
+    "per_class": {
+      "negative": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "neutral": {
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "support": 2
+      },
+      "positive": {
+        "precision": 0.3333333333333333,
+        "recall": 1.0,
+        "f1": 0.5,
+        "support": 2
+      }
+    },
+    "confusion_matrix": [
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ],
+      [
+        0,
+        0,
+        2
+      ]
+    ]
+  }
+}

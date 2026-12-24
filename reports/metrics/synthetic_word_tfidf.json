@@ -1,0 +1,26 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Feature verification only",
+  "fit_split": "train",
+  "unigrams": 38,
+  "bigrams": 30,
+  "train": {
+    "shape": [
+      12,
+      68
+    ],
+    "nonzero_values": 72,
+    "zero_row_indices": []
+  },
+  "validation": {
+    "shape": [
+      6,
+      68
+    ],
+    "nonzero_values": 5,
+    "zero_row_indices": [
+      0,
+      3
+    ]
+  }
+}
