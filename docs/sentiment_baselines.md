@@ -1,4 +1,4 @@
-# Sentiment baselines and TF-IDF
+# Sentiment baselines, TF-IDF and grouped search
 
 Steps 27–33 use a fixed [synthetic fixture](../src/azlingua/training/dummy_baseline.py)
 to verify scoring, feature coverage and classifier outputs. The fixture has 12
@@ -17,12 +17,13 @@ python -m azlingua.training.char_tfidf
 python -m azlingua.training.naive_bayes
 python -m azlingua.training.logistic_regression
 python -m azlingua.training.linear_svm
+python -m azlingua.training.tuning
 python -m unittest discover -s tests/unit
 ```
 
-The commands regenerate six reports in `reports/metrics/`. They require no
-LocalDoc files. The unit suite passed all 136 tests, including 22 added in
-Steps 31–33. The separate integration suite requires local dataset artifacts.
+The commands regenerate seven reports in `reports/metrics/`. They require no
+LocalDoc files. The unit suite passed all 149 tests, including 13 added in
+Steps 34 and 34.1. The separate integration suite requires local dataset artifacts.
 
 ## Step 27 — Development data and scoring
 
@@ -31,7 +32,7 @@ revision, audit status, split counts, protected rows and train/validation
 overlap. It compares the assignment fingerprints in the audit and split
 reports. The full split integrity tests independently recompute the fingerprint.
 The loader reads only the training and validation partitions. Each returned
-DataFrame exposes `text` and `labels` indexed by `source_id`.
+DataFrame defaults to `text` and `labels` indexed by `source_id`.
 
 The [scorer](../src/azlingua/evaluation/metrics.py) treats rows of the confusion
 matrix as actual classes and columns as predictions. The order is negative,
@@ -116,3 +117,52 @@ sentences and neutral for one, missing both negative examples.
 One changed prediction can shift accuracy by 16.7 percentage points here.
 Use these values to reproduce the fixture only. Model selection and
 performance claims require a separate evaluation on real data.
+
+## Step 34 — Grouped hyperparameter search
+
+The [search module](../src/azlingua/training/tuning.py) pairs each of the
+12 training sentences with a hand-written variant. For example, the same
+group contains `Qutuda iki kitab var.` and `Qutuda 2 kitab var.` The six
+original validation sentences stay outside the search.
+
+`StratifiedGroupKFold` uses seed 42 to build three folds. Each fit uses
+16 training rows and scores eight held-out rows (two negative, two neutral
+and four positive). All six pipelines reuse the same fold indices.
+The code checks group separation and class coverage before fitting.
+Each pipeline learns its vocabulary and IDF weights inside each training fold.
+
+| Classifier | Grid parameter | Values |
+| --- | --- | --- |
+| MultinomialNB | `classifier__alpha` | 0.1, 1.0 |
+| LogisticRegression | `classifier__alpha` | 0.1, 1.0 |
+| LinearSVC | `classifier__C` | 0.5, 1.0 |
+
+Each classifier setting runs with word ranges (1, 1) and (1, 2) or
+character ranges (3, 4) and (3, 5). This gives four candidates per pipeline,
+24 candidates in total and 72 fits across three folds.
+
+The [search report](../reports/metrics/synthetic_tuning.json) records each
+candidate's fold-level macro F1, mean, standard deviation and rank within
+its pipeline. For both SVM representations, all four candidates tied for
+first place. With only 12 groups, these rankings serve as a reproducibility
+check. `GridSearchCV` uses `refit=False` and saves no trained estimator.
+
+## Step 34.1 — Group-aware development loader
+
+The [loader](../src/azlingua/data/sentiment.py) returns two DataFrames
+sorted by `source_id`. Both modes run the same validation and overlap checks.
+
+| Call | Columns in each frame |
+| --- | --- |
+| `load_development_data()` | `text`, `labels` |
+| `load_development_data(include_groups=True)` | `text`, `labels`, `group_id` |
+
+For grouped cross-validation, derive folds from the training frame's
+`labels` and `group_id` columns. Use `.iloc` for the returned positional
+indices because source IDs can be nonconsecutive. Pass only `text` to
+TF-IDF. Keep the separate validation frame outside the search.
+
+The [loader tests](../tests/unit/test_development.py) exercise this interface
+with synthetic frames and verify that only train and validation files are
+requested. The [search tests](../tests/unit/test_tuning.py) check fold
+isolation, training-only feature fitting and agreement with the shared scorer.

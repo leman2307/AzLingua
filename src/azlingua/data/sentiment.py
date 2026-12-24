@@ -52,8 +52,16 @@ def _validate(frame, name, stats):
         raise ValueError("Protected row in validation")
 
 
-def load_development_data(*, root: Path = PROJECT_ROOT):
-    """Return (train, validation) with raw text and labels indexed by source ID."""
+def load_development_data(
+    *, root: Path = PROJECT_ROOT, include_groups: bool = False
+) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Return validated train and validation frames indexed by source ID.
+
+    Set include_groups=True to retain group_id for split construction and
+    overlap checks. Pass only the text column to the feature pipeline.
+    """
+    if not isinstance(include_groups, bool):
+        raise TypeError("include_groups must be a boolean")
     root = Path(root)
     metrics = root / "reports/metrics"
     report = _read_json(metrics / "localdoc_splits.json")
@@ -84,7 +92,11 @@ def load_development_data(*, root: Path = PROJECT_ROOT):
     if int(protected.sum()) != report["train_only_rows"]:
         raise ValueError("Protected row count changed")
 
+    columns = ["text", "labels"]
+    if include_groups:
+        columns.append("group_id")
+
     def model_view(frame):
-        return frame.set_index("source_id")[["text", "labels"]].sort_index()
+        return frame.set_index("source_id")[columns].sort_index()
 
     return model_view(train), model_view(validation)

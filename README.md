@@ -16,8 +16,10 @@ loader and shared evaluation metrics. Multinomial Naive Bayes, Logistic
 Regression and Linear SVM each run with word and character TF-IDF.
 
 [Run the synthetic sentiment checks](docs/sentiment_baselines.md) using
-18 Azerbaijani examples included in the repository. No dataset download is
-required. LocalDoc model training awaits clarification of the dataset terms.
+the included Azerbaijani examples. The grouped hyperparameter search
+keeps each training sentence and its variant in the same fold across
+all six pipelines. No dataset download is required. LocalDoc training
+awaits clarification of the dataset terms.
 
 ## Getting Started
 

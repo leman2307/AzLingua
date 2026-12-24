@@ -77,7 +77,7 @@ class DevelopmentDataTests(unittest.TestCase):
             },
         }
 
-    def load(self):
+    def load(self, **options):
         self.opened = []
 
         def read(path, columns):
@@ -88,7 +88,7 @@ class DevelopmentDataTests(unittest.TestCase):
             patch.object(sentiment, "_read_json", lambda p: self.reports[p.stem]),
             patch.object(sentiment.pd, "read_parquet", read),
         ):
-            return sentiment.load_development_data(root=Path("fixture"))
+            return sentiment.load_development_data(root=Path("fixture"), **options)
 
     def test_only_development_files_and_columns(self):
         train, validation = self.load()
@@ -116,3 +116,66 @@ class DevelopmentDataTests(unittest.TestCase):
         self.frames["train"].loc[0, "labels"] = "neutral"
         with self.assertRaisesRegex(ValueError, "Class mismatch"):
             self.load()
+
+    def test_group_view_preserves_default_data_and_source_index(self):
+        for name in self.frames:
+            self.frames[name] = self.frames[name].iloc[::-1]
+        default = self.load()
+        grouped = self.load(include_groups=True)
+        self.assertEqual(self.opened, ["train.parquet", "validation.parquet"])
+        for plain, frame in zip(default, grouped, strict=True):
+            self.assertEqual(list(frame.columns), ["text", "labels", "group_id"])
+            self.assertEqual(frame.index.name, "source_id")
+            self.assertTrue(frame.index.is_monotonic_increasing)
+            pd.testing.assert_frame_equal(frame.drop(columns="group_id"), plain)
+
+    def test_grouped_training_frame_supports_cross_validation(self):
+        from azlingua.training.tuning import grouped_folds
+
+        # Nine synthetic groups with two rows each, deliberately out of order.
+        ids = list(range(10, 28))
+        self.frames["train"] = pd.DataFrame({
+            "source_id": ids,
+            "group_id": [i - i % 2 for i in ids],
+            "split": "train",
+            "text": [f"Sample {i}" for i in ids],
+            "key": [f"sample {i}" for i in ids],
+            "labels": [label for label in sentiment.LABELS for _ in range(6)],
+            "has_mixed_labels": False,
+            "exclude_from_test": False,
+        }).iloc[::-1]
+        self.reports["localdoc_splits"]["splits"]["train"] = {
+            "rows": 18, "groups": 9, "classes": dict.fromkeys(sentiment.LABELS, 6),
+        }
+        train, validation = self.load(include_groups=True)
+        self.assertEqual(train.index.tolist(), ids)
+        self.assertEqual(train["group_id"].tolist(), [i - i % 2 for i in ids])
+        self.assertFalse(set(train["group_id"]) & set(validation["group_id"]))
+        folds = grouped_folds(train["labels"], train["group_id"])
+        self.assertEqual(len(folds), 3)
+        for fit, held in folds:
+            fit_groups = set(train.iloc[fit]["group_id"])
+            held_groups = set(train.iloc[held]["group_id"])
+            self.assertFalse(fit_groups & held_groups)
+            self.assertEqual(fit_groups | held_groups, set(train["group_id"]))
+
+    def test_group_view_rejects_invalid_group_identifier(self):
+        self.frames["train"].loc[0, "group_id"] = 100
+        with self.assertRaisesRegex(ValueError, "Invalid group identifiers"):
+            self.load(include_groups=True)
+
+    def test_group_view_preserves_overlap_guard(self):
+        self.frames["validation"].loc[0, ["source_id", "group_id"]] = [0, 0]
+        with self.assertRaisesRegex(ValueError, "overlap"):
+            self.load(include_groups=True)
+
+    def test_group_view_rejects_stale_audit_before_reading(self):
+        self.reports["localdoc_cross_split_near_duplicates"]["status"] = "FAIL"
+        with self.assertRaisesRegex(ValueError, "Unresolved"):
+            self.load(include_groups=True)
+        self.assertEqual(self.opened, [])
+
+    def test_group_flag_requires_bool(self):
+        with self.assertRaisesRegex(TypeError, "include_groups"):
+            self.load(include_groups="False")
+        self.assertEqual(self.opened, [])
