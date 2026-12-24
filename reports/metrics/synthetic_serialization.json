@@ -1,0 +1,120 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Local serialization smoke test only.",
+  "train_rows": 12,
+  "validation_rows": 6,
+  "results": {
+    "dummy": {
+      "filename": "dummy.joblib",
+      "serialized_bytes": 672,
+      "sha256": "34560ce76602abb01025db02dc8d6dc7fa86ed1f9eb7f3a1878e4e9e7790a58b",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "predict_proba",
+      "verified": true
+    },
+    "naive_bayes/word": {
+      "filename": "naive_bayes_word.joblib",
+      "serialized_bytes": 6226,
+      "sha256": "228d2a44c35c9a5b151f5bb13b3316166272e2f1fe2f389ae4e89c517510df26",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "predict_proba",
+      "verified": true
+    },
+    "naive_bayes/char": {
+      "filename": "naive_bayes_char.joblib",
+      "serialized_bytes": 33922,
+      "sha256": "654ff097abf3a29d72fe0b7ad75e5f740094ea8fc6f4cda4e0a4264d5350eea6",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "predict_proba",
+      "verified": true
+    },
+    "logistic_regression/word": {
+      "filename": "logistic_regression_word.joblib",
+      "serialized_bytes": 3806,
+      "sha256": "d4fe52ed5d994e70aaf8c449a0eed635ab2d379bf20ca0ab88a8ef14687abd7d",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "predict_proba",
+      "verified": true
+    },
+    "logistic_regression/char": {
+      "filename": "logistic_regression_char.joblib",
+      "serialized_bytes": 15233,
+      "sha256": "d924fb4c21d4412853a6a7d989e17f791fbe9a5f4daabd2c3010aee08465429c",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "predict_proba",
+      "verified": true
+    },
+    "linear_svm/word": {
+      "filename": "linear_svm_word.joblib",
+      "serialized_bytes": 4534,
+      "sha256": "4b2a9afe8f4011b3eb35d0e90a7baf457c1a49912f916c7f1b5a6e85aff37b6b",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "decision_function",
+      "verified": true
+    },
+    "linear_svm/char": {
+      "filename": "linear_svm_char.joblib",
+      "serialized_bytes": 21385,
+      "sha256": "c1814ff3c2ce53a9c05ccbefe023bd7c003f935685b396419f36393a2569b796",
+      "classes": [
+        "negative",
+        "neutral",
+        "positive"
+      ],
+      "sklearn_version": "1.10.0",
+      "python_version": "3.13.3",
+      "joblib_version": "1.6.0",
+      "numpy_version": "2.5.5",
+      "score_method": "decision_function",
+      "verified": true
+    }
+  }
+}

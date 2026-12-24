@@ -18,12 +18,16 @@ python -m azlingua.training.naive_bayes
 python -m azlingua.training.logistic_regression
 python -m azlingua.training.linear_svm
 python -m azlingua.training.tuning
+python -m azlingua.training.benchmark
+python -m azlingua.training.inference_benchmark
+python -m azlingua.training.serialization
+python -m azlingua.evaluation.comparison
 python -m unittest discover -s tests/unit
 ```
 
-The commands regenerate seven reports in `reports/metrics/`. They require no
-LocalDoc files. The unit suite passed all 149 tests, including 13 added in
-Steps 34 and 34.1. The separate integration suite requires local dataset artifacts.
+The commands regenerate 11 JSON reports and one CSV in `reports/metrics/`. They require no
+LocalDoc files. The unit suite passed all 174 tests, including 25 added in
+Steps 34.3–34.6. The separate integration suite requires local dataset artifacts.
 
 ## Step 27 — Development data and scoring
 
@@ -166,3 +170,65 @@ The [loader tests](../tests/unit/test_development.py) exercise this interface
 with synthetic frames and verify that only train and validation files are
 requested. The [search tests](../tests/unit/test_tuning.py) check fold
 isolation, training-only feature fitting and agreement with the shared scorer.
+
+## Step 34.3 — Training time
+
+The [training benchmark](../src/azlingua/training/benchmark.py) runs the
+majority-class baseline and six TF-IDF pipelines with their original settings.
+It uses the 12 original training sentences and six validation sentences.
+The paired variants and parameter rankings from Step 34 stay outside this run.
+
+Each estimator gets one untimed warm-up and five timed fits on fresh clones.
+The timer covers `fit()`, including vocabulary and IDF learning where applicable.
+Cloning, validation and file writes occur outside the timer. The
+[training report](../reports/metrics/synthetic_training_benchmark.json)
+records the five measurements in milliseconds, their median and the last
+clone's validation metrics.
+
+## Step 34.4 — Prediction latency and size
+
+The [inference benchmark](../src/azlingua/training/inference_benchmark.py)
+checks that individual and batched predictions agree. After warm-up it times
+360 single-text calls and 60 calls with all six texts per estimator.
+The [inference report](../reports/metrics/synthetic_inference_benchmark.json)
+covers in-process `predict()` calls including text transformation. Loading,
+HTTP and network time are outside the measurement.
+
+P50 is the median and P95 is the 95th percentile. Batch latency covers the
+whole request. For example, the recorded word SVM batch median of 0.957 ms
+works out to about 0.160 ms per text. Its single-text median was 0.704 ms.
+The per-text batch average cannot predict how long one individual request
+will take. Hardware, system load and text length affect these figures.
+
+## Step 34.5 — Saving and loading pipelines
+
+The [serialization check](../src/azlingua/training/serialization.py) writes
+seven fitted estimators to `artifacts/models/synthetic_v1/`. Running it again
+replaces those local files. Git ignores the model binaries. The reported
+size covers an uncompressed joblib file (protocol 5), including fitted TF-IDF
+where present. One KiB is 1,024 bytes. Runtime memory use is unmeasured.
+
+The [serialization report](../reports/metrics/synthetic_serialization.json)
+records versions, byte counts, SHA-256 digests and class order. Each round
+trip checks labels and either class probabilities or SVM decision scores.
+A fresh training run can produce different file hashes even when predictions
+agree. Keep each local run's metadata with its own artifacts.
+
+Only load trusted joblib files with trusted metadata. Loading can execute
+code. A checksum can detect changed bytes but cannot establish their origin.
+
+## Step 34.6 — Unified comparison
+
+Run `python -m azlingua.evaluation.comparison` to rebuild the table from the
+three existing reports without retraining or opening model files. The
+[comparison module](../src/azlingua/evaluation/comparison.py) joins by model
+ID and checks the fixture, model coverage, version fields, label order,
+timing summaries, recorded verification status and size consistency.
+
+- [CSV](../reports/metrics/synthetic_model_comparison.csv) contains one row per model.
+- [JSON](../reports/metrics/synthetic_model_comparison.json) also records the input files and timing protocols.
+
+The inputs come from separate runs. Regenerate all three together after
+changing a model or the environment. Matching metadata alone cannot prove
+that the underlying fitted weights are identical. Use this table to check
+the workflow. Reserve model selection for evaluation on real data.

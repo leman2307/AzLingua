@@ -200,3 +200,9 @@ Sentiment performance on held-out LocalDoc data has yet to be measured.
 
 See the [baseline and TF-IDF guide](docs/sentiment_baselines.md) for the
 commands, per-class predictions, score interpretation and unit tests.
+
+The [synthetic comparison table](reports/metrics/synthetic_model_comparison.csv)
+combines validation scores, training time, prediction latency and serialized
+size for seven baselines. The [benchmark guide](docs/sentiment_baselines.md#step-343--training-time)
+explains how to reproduce the measurements. These 18 examples exercise the
+pipeline and are too few to select a production model.

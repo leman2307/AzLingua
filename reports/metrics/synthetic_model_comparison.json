@@ -1,0 +1,133 @@
+{
+  "purpose": "Synthetic checks only. Do not rank or select production models.",
+  "dataset": "synthetic_az_sentiment_v1",
+  "train_rows": 12,
+  "validation_rows": 6,
+  "evaluation_split": "validation",
+  "sources": [
+    "synthetic_training_benchmark.json",
+    "synthetic_inference_benchmark.json",
+    "synthetic_serialization.json"
+  ],
+  "batch_size": 6,
+  "training_protocol": {
+    "scope": "fit only, including TF-IDF when present",
+    "warmup_fits_per_model": 1,
+    "measured_fits_per_model": 5,
+    "clock": "perf_counter_ns"
+  },
+  "inference_protocol": {
+    "scope": "warm predict only, including TF-IDF when present",
+    "clock": "perf_counter_ns",
+    "repeats_per_request": 60,
+    "warmup": "prediction parity check plus one untimed pass per mode"
+  },
+  "size_format": "joblib, compress=0, protocol=5, complete fitted estimator",
+  "results": [
+    {
+      "model": "dummy",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.1111111111111111,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "median_fit_ms": 0.2171,
+      "single_p50_ms": 0.0169,
+      "single_p95_ms": 0.02394000000000001,
+      "batch_p50_ms": 0.02035,
+      "batch_p95_ms": 0.05435999999999992,
+      "batch_ms_per_text": 0.0033916666666666665,
+      "serialized_bytes": 672,
+      "size_kib": 0.65625
+    },
+    {
+      "model": "naive_bayes/word",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.1111111111111111,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "median_fit_ms": 3.2168,
+      "single_p50_ms": 0.76585,
+      "single_p95_ms": 1.454225,
+      "batch_p50_ms": 0.90325,
+      "batch_p95_ms": 1.7663749999999998,
+      "batch_ms_per_text": 0.15054166666666666,
+      "serialized_bytes": 6226,
+      "size_kib": 6.080078125
+    },
+    {
+      "model": "naive_bayes/char",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.1111111111111111,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "median_fit_ms": 3.9999,
+      "single_p50_ms": 0.8261499999999999,
+      "single_p95_ms": 1.5293000000000003,
+      "batch_p50_ms": 1.11925,
+      "batch_p95_ms": 1.8780899999999996,
+      "batch_ms_per_text": 0.1865416666666667,
+      "serialized_bytes": 33922,
+      "size_kib": 33.126953125
+    },
+    {
+      "model": "logistic_regression/word",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.1111111111111111,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "median_fit_ms": 5.8863,
+      "single_p50_ms": 0.79035,
+      "single_p95_ms": 1.5447100000000002,
+      "batch_p50_ms": 1.07835,
+      "batch_p95_ms": 1.742374999999999,
+      "batch_ms_per_text": 0.179725,
+      "serialized_bytes": 3806,
+      "size_kib": 3.716796875
+    },
+    {
+      "model": "logistic_regression/char",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.1111111111111111,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.16666666666666666,
+      "median_fit_ms": 7.9802,
+      "single_p50_ms": 0.8176,
+      "single_p95_ms": 1.503275,
+      "batch_p50_ms": 1.09445,
+      "batch_p95_ms": 2.0754299999999994,
+      "batch_ms_per_text": 0.1824083333333333,
+      "serialized_bytes": 15233,
+      "size_kib": 14.8759765625
+    },
+    {
+      "model": "linear_svm/word",
+      "accuracy": 0.3333333333333333,
+      "macro_precision": 0.4166666666666667,
+      "macro_recall": 0.3333333333333333,
+      "macro_f1": 0.3333333333333333,
+      "median_fit_ms": 3.1203,
+      "single_p50_ms": 0.7035,
+      "single_p95_ms": 1.3680299999999999,
+      "batch_p50_ms": 0.95745,
+      "batch_p95_ms": 1.86245,
+      "batch_ms_per_text": 0.159575,
+      "serialized_bytes": 4534,
+      "size_kib": 4.427734375
+    },
+    {
+      "model": "linear_svm/char",
+      "accuracy": 0.5,
+      "macro_precision": 0.4666666666666666,
+      "macro_recall": 0.5,
+      "macro_f1": 0.41269841269841273,
+      "median_fit_ms": 4.2547,
+      "single_p50_ms": 0.7496499999999999,
+      "single_p95_ms": 1.4438900000000001,
+      "batch_p50_ms": 1.2190500000000002,
+      "batch_p95_ms": 2.0634099999999997,
+      "batch_ms_per_text": 0.20317500000000002,
+      "serialized_bytes": 21385,
+      "size_kib": 20.8837890625
+    }
+  ]
+}

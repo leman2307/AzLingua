@@ -1,0 +1,138 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Synthetic smoke test only. Timings depend on hardware and load.",
+  "train_rows": 12,
+  "validation_rows": 6,
+  "python_version": "3.13.3",
+  "sklearn_version": "1.10.0",
+  "joblib_version": "1.6.0",
+  "platform": "Windows",
+  "timing": {
+    "scope": "warm predict only, including TF-IDF when present",
+    "clock": "perf_counter_ns",
+    "repeats_per_request": 60,
+    "warmup": "prediction parity check plus one untimed pass per mode"
+  },
+  "size_format": "joblib, compress=0, protocol=5, complete fitted estimator",
+  "results": {
+    "dummy": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.0169,
+        "p95_ms": 0.02394000000000001,
+        "median_ms_per_text": 0.0169
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 0.02035,
+        "p95_ms": 0.05435999999999992,
+        "median_ms_per_text": 0.0033916666666666665
+      },
+      "serialized_bytes": 672
+    },
+    "naive_bayes/word": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.76585,
+        "p95_ms": 1.454225,
+        "median_ms_per_text": 0.76585
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 0.90325,
+        "p95_ms": 1.7663749999999998,
+        "median_ms_per_text": 0.15054166666666666
+      },
+      "serialized_bytes": 6226
+    },
+    "naive_bayes/char": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.8261499999999999,
+        "p95_ms": 1.5293000000000003,
+        "median_ms_per_text": 0.8261499999999999
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 1.11925,
+        "p95_ms": 1.8780899999999996,
+        "median_ms_per_text": 0.1865416666666667
+      },
+      "serialized_bytes": 33922
+    },
+    "logistic_regression/word": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.79035,
+        "p95_ms": 1.5447100000000002,
+        "median_ms_per_text": 0.79035
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 1.07835,
+        "p95_ms": 1.742374999999999,
+        "median_ms_per_text": 0.179725
+      },
+      "serialized_bytes": 3806
+    },
+    "logistic_regression/char": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.8176,
+        "p95_ms": 1.503275,
+        "median_ms_per_text": 0.8176
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 1.09445,
+        "p95_ms": 2.0754299999999994,
+        "median_ms_per_text": 0.1824083333333333
+      },
+      "serialized_bytes": 15233
+    },
+    "linear_svm/word": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.7035,
+        "p95_ms": 1.3680299999999999,
+        "median_ms_per_text": 0.7035
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 0.95745,
+        "p95_ms": 1.86245,
+        "median_ms_per_text": 0.159575
+      },
+      "serialized_bytes": 4534
+    },
+    "linear_svm/char": {
+      "single": {
+        "batch_size": 1,
+        "calls": 360,
+        "median_ms": 0.7496499999999999,
+        "p95_ms": 1.4438900000000001,
+        "median_ms_per_text": 0.7496499999999999
+      },
+      "batch": {
+        "batch_size": 6,
+        "calls": 60,
+        "median_ms": 1.2190500000000002,
+        "p95_ms": 2.0634099999999997,
+        "median_ms_per_text": 0.20317500000000002
+      },
+      "serialized_bytes": 21385
+    }
+  }
+}
