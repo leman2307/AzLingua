@@ -1,0 +1,246 @@
+{
+  "dataset": "synthetic_az_sentiment_v1",
+  "purpose": "Smoke test only. Exclude from model comparisons.",
+  "model": "MultinomialNB",
+  "sklearn_version": "1.10.0",
+  "evaluation_split": "validation",
+  "train_rows": 12,
+  "validation_rows": 6,
+  "results": {
+    "word": {
+      "alpha": 1.0,
+      "features": 68,
+      "zero_feature_rows": [
+        0,
+        3
+      ],
+      "metrics": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "predictions": [
+        {
+          "text": "Kuryer ünvana gəlmədi.",
+          "actual": "negative",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.25,
+            "neutral": 0.25,
+            "positive": 0.49999999999999994
+          }
+        },
+        {
+          "text": "Bu gün bazar ertəsidir.",
+          "actual": "neutral",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.22067899362233964,
+            "neutral": 0.21824397645617602,
+            "positive": 0.5610770299214846
+          }
+        },
+        {
+          "text": "Satıcı çox kömək etdi.",
+          "actual": "positive",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.31585124918522806,
+            "neutral": 0.1996635347588547,
+            "positive": 0.4844852160559172
+          }
+        },
+        {
+          "text": "Qiymətdən narazıyam.",
+          "actual": "negative",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.25,
+            "neutral": 0.25,
+            "positive": 0.49999999999999994
+          }
+        },
+        {
+          "text": "Filmin müddəti iki saatdır.",
+          "actual": "neutral",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.23855336883960698,
+            "neutral": 0.3250909233067921,
+            "positive": 0.436355707853601
+          }
+        },
+        {
+          "text": "Yeni dizaynı çox sevdim.",
+          "actual": "positive",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.252608219597997,
+            "neutral": 0.18441581955911243,
+            "positive": 0.562975960842891
+          }
+        }
+      ]
+    },
+    "char": {
+      "alpha": 1.0,
+      "features": 520,
+      "zero_feature_rows": [],
+      "metrics": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      },
+      "predictions": [
+        {
+          "text": "Kuryer ünvana gəlmədi.",
+          "actual": "negative",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.2807460166068421,
+            "neutral": 0.21338259604579787,
+            "positive": 0.5058713873473605
+          }
+        },
+        {
+          "text": "Bu gün bazar ertəsidir.",
+          "actual": "neutral",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.21928031050024197,
+            "neutral": 0.2382855381983187,
+            "positive": 0.542434151301438
+          }
+        },
+        {
+          "text": "Satıcı çox kömək etdi.",
+          "actual": "positive",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.3073168168842905,
+            "neutral": 0.199704311952549,
+            "positive": 0.4929788711631595
+          }
+        },
+        {
+          "text": "Qiymətdən narazıyam.",
+          "actual": "negative",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.22782914351267522,
+            "neutral": 0.21010044831401287,
+            "positive": 0.5620704081733136
+          }
+        },
+        {
+          "text": "Filmin müddəti iki saatdır.",
+          "actual": "neutral",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.24418227364877787,
+            "neutral": 0.3061892895028044,
+            "positive": 0.4496284368484195
+          }
+        },
+        {
+          "text": "Yeni dizaynı çox sevdim.",
+          "actual": "positive",
+          "predicted": "positive",
+          "probabilities": {
+            "negative": 0.23439769105324387,
+            "neutral": 0.18377858541356187,
+            "positive": 0.581823723533194
+          }
+        }
+      ]
+    }
+  }
+}

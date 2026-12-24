@@ -12,7 +12,8 @@ and deep learning models for Azerbaijani text analysis.
 
 **V1.0 — Traditional NLP is in development.** The sentiment pipeline includes
 [group-aware data preparation](docs/dataset_selection.md), a development
-loader, shared evaluation metrics and two TF-IDF representations.
+loader and shared evaluation metrics. Multinomial Naive Bayes, Logistic
+Regression and Linear SVM each run with word and character TF-IDF.
 
 [Run the synthetic sentiment checks](docs/sentiment_baselines.md) using
 18 Azerbaijani examples included in the repository. No dataset download is
@@ -132,20 +133,20 @@ should explicitly receive `random_state=RANDOM_SEED`.
 - Build an interactive analytics dashboard.
 - Support reproducible experiments and model evaluation.
 
-## Planned Models
+## Models
 
-### Traditional Machine Learning
+### Traditional Machine Learning (verified on synthetic data)
 
 - Dummy Classifier
 - Multinomial Naive Bayes
 - Logistic Regression
 - Linear Support Vector Machine
 
-### Deep Learning
+### Deep Learning (planned)
 
 - Bidirectional Long Short-Term Memory (BiLSTM)
 
-### Transformers
+### Transformers (planned)
 
 - XLM-RoBERTa
 
@@ -196,4 +197,4 @@ vectors and character TF-IDF produced six. This checks feature coverage.
 Sentiment performance on held-out LocalDoc data has yet to be measured.
 
 See the [baseline and TF-IDF guide](docs/sentiment_baselines.md) for the
-majority-class result, feature counts, tests and interpretation.
+commands, per-class predictions, score interpretation and unit tests.
