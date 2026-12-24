@@ -1,0 +1,14 @@
+{
+  "status": "APPLIED",
+  "baseline_assignment_sha256": "842178bc25cdd6c943edb3fe9a2b63309b1cefd2b14e2bf3f8619219e18ec2a1",
+  "assignment_sha256": "cb6bc9d19e9c36be92fc7c8bb4ac9ad2572dda719b8312be54870acf446e0c2f",
+  "cross_split_pairs_before": 11,
+  "cross_split_pairs_after": 0,
+  "moved_to_train": {
+    "validation": 6,
+    "test": 5
+  },
+  "rows_preserved": 41723,
+  "groups_after": 41651,
+  "threshold": 0.95
+}

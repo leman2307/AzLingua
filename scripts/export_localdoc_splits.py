@@ -47,7 +47,7 @@ def summarize(rows, source):
         "revision": source["revision"],
         "seed": RANDOM_SEED,
         "target_fractions": TARGETS,
-        "method": "Shuffle groups per class and cut at nearest cumulative row counts",
+        "method": "Seeded class-wise baseline, then move crossing or protected groups to train",
         "assignment_sha256": hashlib.sha256(mapping.encode("utf-8")).hexdigest(),
         "rows": len(rows),
         "groups": int(rows["group_id"].nunique()),

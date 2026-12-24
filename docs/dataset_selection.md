@@ -84,64 +84,76 @@ does not use those answers. The original report stays unchanged.
 Run `python scripts/review_selection.py` without flags to reproduce the
 near-duplicate screen in `reports/metrics/selection_screen.json`.
 
-## Near-duplicate grouping
+## Split leakage audit
 
-The [grouping report](../reports/metrics/localdoc_near_duplicates.json)
-covers all 41,723 retained records. The screen compares adjacent keys in
-forward and reverse-character sort order. Both keys must have at least
-30 characters and share a 12-character prefix or suffix in the corresponding
-order. Of 9,542 candidate pairs, 62 scored at least 0.95 with
-`SequenceMatcher(autojunk=False)`. Three pairs had different source labels.
+The initial split had no shared normalized keys or group IDs, but a broader
+search found **11 near-duplicate pairs across partitions**. Six linked
+training to validation and five linked training to test. The pairs involved
+21 distinct texts in 10 connected components.
 
-Each match connects two records. If A matches B and B matches C, all three
-share a group even if A and C do not match directly. The smallest source ID
-in each connected component serves as its stable `group_id`.
+### Why the initial screen missed them
 
-| Records per group | Groups |
-| ---: | ---: |
-| 1 | 41,639 |
-| 2 | 26 |
-| 3 | 2 |
-| 5 | 2 |
-| 8 | 2 |
+The baseline compared adjacent keys in forward and reversed sort order.
+Both texts had to contain at least 30 characters and share a 12-character
+prefix or suffix. Ten of the 11 missed pairs contained a shorter text.
+The remaining pair shared a boundary but escaped the adjacency check.
 
-Of 41,671 groups, 32 contain multiple records (84 texts in total).
-Three groups contain different labels. A small edit can reverse sentiment,
-so the pipeline keeps all texts and labels and flags these groups with
-`has_mixed_labels`. The screen can miss short texts and non-adjacent variants.
+The [global screen](../src/azlingua/preprocessing/global_matches.py) searches
+all partitions together. It indexes six-character blocks, checks length
+compatibility and falls back to direct comparison for very short keys.
+Both screens score lexicographically ordered normalized keys with
+`SequenceMatcher(autojunk=False)` and an inclusive threshold of 0.95.
+A match constrains split placement. The source labels remain unchanged
+because even a small edit can reverse sentiment.
 
-The pipeline sets `exclude_from_test` for every member of a group containing
-a manually reviewed text. On this snapshot the 30 reviewed texts account for
-all 30 flagged rows.
+| Measure | Baseline | After repair |
+| --- | ---: | ---: |
+| Retained texts | 41,723 | 41,723 |
+| Pairs detected by the grouping screen | 62 | 111 |
+| Connected components including singletons | 41,671 | 41,651 |
+| Components with multiple texts | 32 | 48 |
+| Components with mixed labels | 3 | 5 |
+| Cross-split pairs found by the broader audit | 11 | 0 |
+
+### How the split was repaired
+
+The [grouping pipeline](../scripts/group_near_duplicates.py) preserves
+`baseline_group_id` and `baseline_excluded` so the original assignments
+can be reconstructed. The baseline shuffled eligible groups within each
+class using seed 42 and selected whole groups nearest the cumulative 10%
+and 20% row targets for test and validation.
+
+The [splitter](../src/azlingua/data/splitting.py) then keeps each connected
+component together, using its smallest source ID as the group ID. Components
+that crossed split boundaries go to training. Six validation and five test
+records moved to training. All other assignments stayed fixed. The original
+[preview](../reports/metrics/localdoc_remediation_preview.json) and the
+[applied repair](../reports/metrics/localdoc_remediation.json) record this
+change. The preview script is only for the pre-repair snapshot.
 
 ## Group-aware train, validation and test splits
 
-The [split report](../reports/metrics/localdoc_splits.json) records the
-80/10/10 split of the retained LocalDoc training snapshot. These partitions
-are specific to AzLingua.
+The [current split report](../reports/metrics/localdoc_splits.json) covers
+AzLingua partitions of the LocalDoc training snapshot. Each class remains
+within 0.5 percentage points of the 80/10/10 targets.
 
 | Split | Texts | Groups | Negative | Neutral | Positive |
 | --- | ---: | ---: | ---: | ---: | ---: |
-| Train | 33,378 | 33,334 | 11,159 | 11,070 | 11,149 |
-| Validation | 4,172 | 4,169 | 1,395 | 1,384 | 1,393 |
-| Test | 4,173 | 4,168 | 1,395 | 1,384 | 1,394 |
-| Total | 41,723 | 41,671 | 13,949 | 13,838 | 13,936 |
+| Train | 33,389 | 33,325 | 11,159 | 11,071 | 11,159 |
+| Validation | 4,166 | 4,163 | 1,395 | 1,383 | 1,388 |
+| Test | 4,168 | 4,163 | 1,395 | 1,384 | 1,389 |
+| Total | 41,723 | 41,651 | 13,949 | 13,838 | 13,936 |
 
-![Split sizes and sentiment proportions for each partition](../reports/figures/localdoc_split_distribution.png)
+![Split sizes and sentiment proportions](../reports/figures/localdoc_split_distribution.png)
 
-Training includes all 30 manually reviewed texts and the six texts from
-the three mixed-label groups reviewed before splitting. These 36 records
-retain their source labels and are excluded from validation and testing.
-
-For each sentiment class, the splitter shuffles the remaining groups with
-a seeded NumPy generator (seed 42). It selects whole groups nearest to 10%
-of the class total for testing, then extends the selection to 20% for the
-combined test and validation sets. All remaining groups go to training.
-Each class must be within 0.5 percentage points of its target in each split.
-
-The integration tests verified that no detected group spans multiple splits.
-The separate leakage audit is still pending. Use validation for model selection
-and reserve the test set for final evaluation.
+The 40 protected training rows include 30 manually reviewed texts and 10
+texts from five [mixed-label groups](../reports/metrics/localdoc_near_duplicates.json).
+The [exact overlap audit](../reports/metrics/localdoc_split_overlap.json)
+found no shared source IDs, group IDs, raw texts, normalized keys or keys
+after URL removal across any two partitions. The [independent similarity
+audit](../reports/metrics/localdoc_cross_split_near_duplicates.json) found
+zero cross-split pairs at the 0.95 threshold. Paraphrases and other forms of
+semantic overlap may still exist.
 
 ### Reproduce and verify
 
@@ -153,6 +165,8 @@ python scripts/deduplicate_localdoc.py
 python scripts/group_near_duplicates.py
 python scripts/export_localdoc_splits.py
 python scripts/plot_split_distribution.py
+python scripts/audit_split_overlap.py
+python scripts/audit_cross_split_near_duplicates.py
 python -m unittest discover -s tests/unit -v
 python -m unittest discover -s tests/integration -v
 ```
@@ -169,11 +183,19 @@ The report includes a SHA-256 fingerprint of the source ID, group ID and
 split assignments sorted by source ID. The integration tests recompute it
 from the exported partitions. The figure uses only aggregate counts.
 
+The local run passed all 94 tests (82 unit and 12 integration), including
+18 leakage regressions. The [unit tests](../tests/unit/test_leakage_prevention.py)
+compare the filters with exhaustive scoring on synthetic inputs and inject
+known collisions. The [integration tests](../tests/integration/test_leakage_regression.py)
+reconstruct the original 11 crossings, verify both assignment fingerprints,
+check all 111 matches and rerun both audits. Full integration coverage
+requires the local dataset. A skipped dataset check does not verify the split.
+
 ## Phase 3 handoff
 
 1. Keep the pinned raw files immutable and reuse the same split assignments.
-2. Complete the leakage audit before feature extraction. Check for missed
-   near matches across partitions and document any residual overlap.
+2. Repeat both audits after any preprocessing or split change. Use validation
+   for model selection and reserve the test set for final evaluation.
 3. Preserve Azerbaijani letters, emoji and negation. Fit learned transformations
    on training data only. Use model-specific text processing.
 4. For any external evaluation, exclude shared keys across sources, review the

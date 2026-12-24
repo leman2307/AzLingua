@@ -52,11 +52,10 @@ For a new experiment, assign whole text groups to one split and verify disjoint
 keys. For external evaluation against a LocalDoc model, exclude shared keys
 and account for repeated reviews and differences in label definitions.
 
-## Candidate decision
+## Candidate decision at the initial audit
 
-LocalDoc remains the leading candidate pending license clarification and a
-manual check of label quality. Counting one row per consistent normalized key
-would yield 13,949 negative, 13,838 neutral and 13,936 positive texts.
-These are hypothetical filtering counts. No rows have been removed.
-Fuzzy near-duplicates and semantic label accuracy remain unmeasured.
-No model was trained or scored.
+The raw snapshot audit identified 41,723 consistent LocalDoc keys
+(13,949 negative, 13,838 neutral and 13,936 positive). It left the source
+files unchanged. The [selection and leakage audit](dataset_selection.md)
+documents the subsequent manual review, near-duplicate grouping and corrected
+partitions. License clarification remains open before training.

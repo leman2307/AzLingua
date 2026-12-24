@@ -7,42 +7,42 @@
     "validation": 0.1,
     "test": 0.1
   },
-  "method": "Shuffle groups per class and cut at nearest cumulative row counts",
-  "assignment_sha256": "842178bc25cdd6c943edb3fe9a2b63309b1cefd2b14e2bf3f8619219e18ec2a1",
+  "method": "Seeded class-wise baseline, then move crossing or protected groups to train",
+  "assignment_sha256": "cb6bc9d19e9c36be92fc7c8bb4ac9ad2572dda719b8312be54870acf446e0c2f",
   "rows": 41723,
-  "groups": 41671,
+  "groups": 41651,
   "review_exclusion_rows": 30,
-  "mixed_label_rows": 6,
-  "train_only_rows": 36,
+  "mixed_label_rows": 10,
+  "train_only_rows": 40,
   "splits": {
     "train": {
-      "rows": 33378,
-      "percent": 79.999,
-      "groups": 33334,
+      "rows": 33389,
+      "percent": 80.0254,
+      "groups": 33325,
       "classes": {
         "negative": 11159,
-        "neutral": 11070,
-        "positive": 11149
+        "neutral": 11071,
+        "positive": 11159
       }
     },
     "validation": {
-      "rows": 4172,
-      "percent": 9.9993,
-      "groups": 4169,
+      "rows": 4166,
+      "percent": 9.9849,
+      "groups": 4163,
       "classes": {
         "negative": 1395,
-        "neutral": 1384,
-        "positive": 1393
+        "neutral": 1383,
+        "positive": 1388
       }
     },
     "test": {
-      "rows": 4173,
-      "percent": 10.0017,
-      "groups": 4168,
+      "rows": 4168,
+      "percent": 9.9897,
+      "groups": 4163,
       "classes": {
         "negative": 1395,
         "neutral": 1384,
-        "positive": 1394
+        "positive": 1389
       }
     }
   }

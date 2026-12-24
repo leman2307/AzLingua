@@ -1,0 +1,28 @@
+{
+  "assignment_sha256": "cb6bc9d19e9c36be92fc7c8bb4ac9ad2572dda719b8312be54870acf446e0c2f",
+  "comparison": "comparison_key, lexicographic order, SequenceMatcher, autojunk=False",
+  "minimum_ratio": 0.95,
+  "block_width": 6,
+  "comparisons": {
+    "train_vs_validation": {
+      "possible_pairs": 139098574,
+      "block_candidates": 405,
+      "fully_scored": 12,
+      "matches": 0
+    },
+    "train_vs_test": {
+      "possible_pairs": 139165352,
+      "block_candidates": 598,
+      "fully_scored": 4,
+      "matches": 0
+    },
+    "validation_vs_test": {
+      "possible_pairs": 17363888,
+      "block_candidates": 57,
+      "fully_scored": 0,
+      "matches": 0
+    }
+  },
+  "total_matches": 0,
+  "status": "PASS"
+}

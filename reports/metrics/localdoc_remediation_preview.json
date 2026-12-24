@@ -1,0 +1,21 @@
+{
+  "baseline_assignment_sha256": "842178bc25cdd6c943edb3fe9a2b63309b1cefd2b14e2bf3f8619219e18ec2a1",
+  "minimum_ratio": 0.95,
+  "global_pairs": 111,
+  "cross_split_pairs": 11,
+  "distinct_cross_split_rows": 21,
+  "cross_split_components": 10,
+  "groups_before": 41671,
+  "groups_proposed": 41651,
+  "proposed_moves_to_train": {
+    "validation": 6,
+    "test": 5
+  },
+  "proposed_rows": {
+    "train": 33389,
+    "test": 4168,
+    "validation": 4166
+  },
+  "remaining_pairs_in_proposal": 0,
+  "status": "PREVIEW_ONLY"
+}

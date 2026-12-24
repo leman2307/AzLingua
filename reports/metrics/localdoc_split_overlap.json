@@ -1,0 +1,40 @@
+{
+  "rows": 41723,
+  "groups": 41651,
+  "protected_rows": 40,
+  "checks": {
+    "matches_grouped_dataset": true,
+    "unique_source_ids": true,
+    "unique_normalized_keys": true,
+    "valid_stored_keys": true,
+    "no_blank_keys": true,
+    "protected_groups_train_only": true
+  },
+  "shared_distinct_values": {
+    "train_vs_validation": {
+      "source_id": 0,
+      "group_id": 0,
+      "text": 0,
+      "normalized_key": 0,
+      "cleaned_key": 0
+    },
+    "train_vs_test": {
+      "source_id": 0,
+      "group_id": 0,
+      "text": 0,
+      "normalized_key": 0,
+      "cleaned_key": 0
+    },
+    "validation_vs_test": {
+      "source_id": 0,
+      "group_id": 0,
+      "text": 0,
+      "normalized_key": 0,
+      "cleaned_key": 0
+    }
+  },
+  "exact_and_group_checks": "PASS",
+  "cleaning": "clean_text(html=False, urls=True) then comparison_key",
+  "blank_cleaned_rows": 0,
+  "cleaning_review_required": false
+}

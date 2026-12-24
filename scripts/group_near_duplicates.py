@@ -9,9 +9,8 @@ import pandas as pd
 
 from azlingua.data.loader import PROJECT_ROOT, load_dataset
 from azlingua.preprocessing.deduplication import partition_localdoc
+from azlingua.preprocessing.global_matches import WIDTH, find_edges
 from azlingua.preprocessing.near_duplicates import (
-    BLOCK_LENGTH,
-    MIN_TEXT_LENGTH,
     SIMILARITY_THRESHOLD,
     assign_group_ids,
     find_near_duplicates,
@@ -43,8 +42,14 @@ def build(root):
         raise ValueError("Step 22A sample mismatch")
 
     candidates = generate_candidate_pairs(rows["key"])
-    matches = find_near_duplicates(candidates)
+    initial = find_near_duplicates(candidates)
+    baseline = assign_group_ids(rows, initial)
+    matches = sorted(find_edges(rows["key"]))
+    if not set(initial).issubset(matches):
+        raise ValueError("Global search lost a baseline match")
     grouped = assign_group_ids(rows, matches)
+    grouped["baseline_group_id"] = baseline["group_id"]
+    grouped["baseline_excluded"] = mark_reviewed_groups(baseline, reviewed.index)
     grouped["exclude_from_test"] = mark_reviewed_groups(grouped, reviewed.index)
     pd.testing.assert_frame_equal(rows, grouped[rows.columns])
 
@@ -61,12 +66,18 @@ def build(root):
         raise ValueError("Matched pair spans multiple groups")
 
     screen = {
-        "candidate_pairs_checked": len(candidates),
         "pairs_at_or_above_0.95": len(matches),
         "distinct_keys_in_pairs": len(set(left) | set(right)),
         "pairs_with_different_labels": int(pairs["different_labels"].sum()),
     }
-    if screen != read_json(metrics / "selection_review.json")["screen"]:
+    labels = rows.set_index("key")["labels"].to_dict()
+    baseline_screen = {
+        "candidate_pairs_checked": len(candidates),
+        "pairs_at_or_above_0.95": len(initial),
+        "distinct_keys_in_pairs": len({k for a, b, _ in initial for k in (a, b)}),
+        "pairs_with_different_labels": sum(labels[a] != labels[b] for a, b, _ in initial),
+    }
+    if baseline_screen != read_json(metrics / "selection_review.json")["screen"]:
         raise ValueError("Phase 2 screening mismatch")
 
     groups = grouped.groupby("group_id")
@@ -81,9 +92,9 @@ def build(root):
     report = {
         "dataset": previous["dataset"],
         "revision": revision,
-        "method": "Adjacent prefix/suffix screening, SequenceMatcher, connected components",
-        "min_text_length": MIN_TEXT_LENGTH,
-        "block_length": BLOCK_LENGTH,
+        "method": "Global block screening, SequenceMatcher, connected components",
+        "block_width": WIDTH,
+        "baseline_screen": baseline_screen,
         "similarity_threshold": SIMILARITY_THRESHOLD,
         "autojunk": False,
         "screen": screen,

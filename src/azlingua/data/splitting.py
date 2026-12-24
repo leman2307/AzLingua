@@ -1,4 +1,4 @@
-"""Preview a reproducible 80/10/10 split for grouped LocalDoc sentiment data."""
+"""Build a reproducible 80/10/10 split for grouped LocalDoc sentiment data."""
 
 import numpy as np
 import pandas as pd
@@ -22,6 +22,41 @@ def assign_splits(rows: pd.DataFrame, seed: int = RANDOM_SEED) -> pd.DataFrame:
     groups = data.groupby("group_id")
     mixed = groups["labels"].transform("nunique").gt(1)
     protected = groups["exclude_from_test"].transform("any") | mixed
+    # Reproduce the seeded baseline, then repair whole components without
+    # promoting any previously seen training row into a holdout.
+    baseline = {"baseline_group_id", "baseline_excluded"}
+    if baseline.intersection(data.columns):
+        if not baseline.issubset(data.columns) or data[list(baseline)].isna().any().any():
+            raise ValueError("Incomplete baseline metadata")
+        if data.groupby("baseline_group_id")["group_id"].nunique().gt(1).any():
+            raise ValueError("A baseline group was fragmented")
+        old = data.assign(group_id=data["baseline_group_id"])
+        old_groups = old.groupby("group_id")
+        reserved = old_groups["baseline_excluded"].transform("any") | (
+            old_groups["labels"].transform("nunique").gt(1)
+        )
+        data["split"] = _allocate(old, reserved, seed)
+        crossed = data.groupby("group_id")["split"].transform("nunique").gt(1)
+        data.loc[crossed | protected, "split"] = "train"
+    else:
+        data["split"] = _allocate(data.copy(), protected, seed)
+
+    if data.groupby("group_id")["split"].nunique().ne(1).any():
+        raise ValueError("Group crosses split boundaries")
+    if not data.loc[protected, "split"].eq("train").all():
+        raise ValueError("Protected group outside training")
+
+    counts = pd.crosstab(data["labels"], data["split"])
+    target = pd.Series({"train": 0.8, "validation": 0.1, "test": 0.1})
+    counts = counts.reindex(columns=target.index, fill_value=0)
+    shares = counts.div(counts.sum(axis=1), axis=0)
+    if shares.sub(target).abs().gt(0.005).any().any():
+        raise ValueError("A class is more than 0.5 percentage points off target")
+    return data
+
+
+def _allocate(data, protected, seed):
+    """Assign the original groups using class-wise cumulative counts."""
     eligible = data.loc[~protected]
 
     rng = np.random.default_rng(seed)
@@ -41,16 +76,4 @@ def assign_splits(rows: pd.DataFrame, seed: int = RANDOM_SEED) -> pd.DataFrame:
             selected = sizes.index[start:stop]
             data.loc[data["group_id"].isin(selected), "split"] = name
             start = stop
-
-    if data.groupby("group_id")["split"].nunique().ne(1).any():
-        raise ValueError("Group crosses split boundaries")
-    if not data.loc[protected, "split"].eq("train").all():
-        raise ValueError("Protected group outside training")
-
-    counts = pd.crosstab(data["labels"], data["split"])
-    target = pd.Series({"train": 0.8, "validation": 0.1, "test": 0.1})
-    counts = counts.reindex(columns=target.index, fill_value=0)
-    shares = counts.div(counts.sum(axis=1), axis=0)
-    if shares.sub(target).abs().gt(0.005).any().any():
-        raise ValueError("A class is more than 0.5 percentage points off target")
-    return data
+    return data["split"]
