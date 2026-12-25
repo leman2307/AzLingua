@@ -22,12 +22,13 @@ python -m azlingua.training.benchmark
 python -m azlingua.training.inference_benchmark
 python -m azlingua.training.serialization
 python -m azlingua.evaluation.comparison
+python -m azlingua.training.experiment
 python -m unittest discover -s tests/unit
 ```
 
-The commands regenerate 11 JSON reports and one CSV in `reports/metrics/`. They require no
-LocalDoc files. The unit suite passed all 174 tests, including 25 added in
-Steps 34.3–34.6. The separate integration suite requires local dataset artifacts.
+The commands regenerate 12 JSON reports and one CSV in `reports/metrics/`. They require no
+LocalDoc files. The unit suite passed all 188 tests, including 14 added in
+Steps 35 and 35.1. The separate integration suite requires local dataset artifacts.
 
 ## Step 27 — Development data and scoring
 
@@ -232,3 +233,72 @@ The inputs come from separate runs. Regenerate all three together after
 changing a model or the environment. Matching metadata alone cannot prove
 that the underlying fitted weights are identical. Use this table to check
 the workflow. Reserve model selection for evaluation on real data.
+
+## Step 35 — Grouped experiment
+
+The [runner](../src/azlingua/training/experiment.py) uses the 12 pairs from
+Step 34 and the six original validation sentences. It runs without LocalDoc
+files. It checks source IDs, group IDs and normalized text for overlap before
+training. The train and validation frames carry group IDs for splitting.
+Only text enters the TF-IDF pipelines.
+
+With the default settings, each of the three folds holds out four complete
+pairs and fits on the other eight. All six pipelines use the same folds.
+For each pipeline, GridSearchCV selects the highest mean fold macro F1.
+When candidates tie, the first one in grid order wins. The runner refits
+the selected configuration on all 24 training rows. It also fits a
+majority-class baseline. This takes 72 cross-validation fits, six refits
+and one baseline fit.
+
+The runner scores the seven fitted estimators on validation only after
+the searches finish. In the [report](../reports/metrics/synthetic_experiment.json),
+`results` contains one entry per estimator. For example, inspect
+`linear_svm/char` to see why the selected settings need context.
+
+- `cv.first_place_count` is 4. All four candidates tied on the training folds.
+- `cv.params` records the configuration used for the refit.
+- `validation` contains the scores and confusion matrix for the six separate sentences.
+- The dummy baseline has `cv` set to `null` because it has no search grid.
+
+Step 34.6 used 12 training sentences and fixed settings. Step 35 changes
+both the training set and the settings, so a score difference cannot be
+attributed to tuning alone. Neither run supports production model selection.
+
+## Step 35.1 — Configuration and reproducibility
+
+The [input configuration](../configs/synthetic_experiment.json) controls
+the seed, fold count, word and character n-gram ranges, and classifier grids.
+The [configuration loader](../src/azlingua/training/experiment_config.py)
+validates the settings before fitting. The default seed is 42. This fixture
+supports two or three folds because the smallest classes each have three
+independent groups. The seed controls fold shuffling and LinearSVC.
+
+Run the following commands in PowerShell from the repository root with
+the project environment active. Each run replaces the output report.
+The input configuration stays in `configs/`.
+
+```powershell
+$report = "reports/metrics/synthetic_experiment.json"
+python -m azlingua.training.experiment
+if ($LASTEXITCODE -ne 0) { throw "First run failed" }
+$first = (Get-FileHash $report -Algorithm SHA256).Hash
+python -m azlingua.training.experiment
+if ($LASTEXITCODE -ne 0) { throw "Second run failed" }
+$first -eq (Get-FileHash $report -Algorithm SHA256).Hash
+```
+
+The two runs returned `True` in the tested Windows environment. For a
+mismatch, inspect the report's `reproducibility` section first.
+
+| Field | What to check |
+| --- | --- |
+| `config`, `config_sha256` | Parsed settings. JSON whitespace and key order are ignored. Candidate list order matters for ties. |
+| `data_sha256` | Ordered training and validation rows, including source IDs, group IDs, text and labels. |
+| `python`, `packages` | Python, scikit-learn, NumPy, pandas, SciPy and emoji versions. |
+
+A full-file hash also reflects line endings and numeric formatting. Matching
+input fingerprints alone cannot guarantee identical results across platforms
+or code revisions. The [runner tests](../tests/unit/test_experiment.py) check
+the default grid against Step 34, while the
+[configuration tests](../tests/unit/test_experiment_config.py) exercise
+alternate settings and invalid inputs.

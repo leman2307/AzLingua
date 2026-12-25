@@ -206,3 +206,9 @@ combines validation scores, training time, prediction latency and serialized
 size for seven baselines. The [benchmark guide](docs/sentiment_baselines.md#step-343--training-time)
 explains how to reproduce the measurements. These 18 examples exercise the
 pipeline and are too few to select a production model.
+
+The [grouped experiment](docs/sentiment_baselines.md#step-35--grouped-experiment)
+adds one variant per training sentence, tunes six pipelines and checks
+their predictions on the original six validation sentences. See the
+[configuration](configs/synthetic_experiment.json) and
+[experiment report](reports/metrics/synthetic_experiment.json) to reproduce the run.

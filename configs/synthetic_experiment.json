@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "n_splits": 3,
+  "ngrams": {
+    "word": [[1, 1], [1, 2]],
+    "char": [[3, 4], [3, 5]]
+  },
+  "parameters": {
+    "naive_bayes": {"classifier__alpha": [0.1, 1.0]},
+    "logistic_regression": {"classifier__alpha": [0.1, 1.0]},
+    "linear_svm": {"classifier__C": [0.5, 1.0]}
+  }
+}

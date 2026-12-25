@@ -1,0 +1,575 @@
+{
+  "dataset": "synthetic_az_training_pairs_with_validation_v1",
+  "purpose": "Synthetic rehearsal only. No production model selection.",
+  "sklearn_version": "1.10.0",
+  "seed": 42,
+  "reproducibility": {
+    "config": {
+      "seed": 42,
+      "n_splits": 3,
+      "ngrams": {
+        "word": [
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "char": [
+          [
+            3,
+            4
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      },
+      "parameters": {
+        "naive_bayes": {
+          "classifier__alpha": [
+            0.1,
+            1.0
+          ]
+        },
+        "logistic_regression": {
+          "classifier__alpha": [
+            0.1,
+            1.0
+          ]
+        },
+        "linear_svm": {
+          "classifier__C": [
+            0.5,
+            1.0
+          ]
+        }
+      }
+    },
+    "config_sha256": "fdf7fa4c6e9aa20335d949ea8067e6d995734e277f49ce7ea3ed9d2ca404a16f",
+    "data_sha256": "280a208d41451e02ffcb15e183cd8bb52c6a6ca18862e6e2ab04cb053b85969e",
+    "python": "3.13.3",
+    "packages": {
+      "scikit-learn": "1.10.0",
+      "numpy": "2.5.5",
+      "pandas": "3.1.2",
+      "scipy": "1.18.1",
+      "emoji": "2.16.0"
+    }
+  },
+  "train_rows": 24,
+  "train_groups": 12,
+  "validation_rows": 6,
+  "selection_metric": "mean training-fold macro F1",
+  "tie_break": "first candidate in grid order among equal top scores",
+  "folds": [
+    {
+      "fit_rows": 16,
+      "held_rows": 8,
+      "held_groups": [
+        1,
+        5,
+        7,
+        10
+      ]
+    },
+    {
+      "fit_rows": 16,
+      "held_rows": 8,
+      "held_groups": [
+        2,
+        3,
+        9,
+        11
+      ]
+    },
+    {
+      "fit_rows": 16,
+      "held_rows": 8,
+      "held_groups": [
+        0,
+        4,
+        6,
+        8
+      ]
+    }
+  ],
+  "results": {
+    "dummy": {
+      "cv": null,
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "naive_bayes/word": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 1,
+        "selected_index": 3,
+        "params": {
+          "classifier__alpha": 1.0,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ]
+        },
+        "mean_macro_f1": 0.19259259259259257,
+        "std_macro_f1": 0.04190262407031392,
+        "fold_macro_f1": [
+          0.2222222222222222,
+          0.13333333333333333,
+          0.2222222222222222
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "naive_bayes/char": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 1,
+        "selected_index": 2,
+        "params": {
+          "classifier__alpha": 1.0,
+          "tfidf__ngram_range": [
+            3,
+            4
+          ]
+        },
+        "mean_macro_f1": 0.19528619528619529,
+        "std_macro_f1": 0.019046647304688153,
+        "fold_macro_f1": [
+          0.1818181818181818,
+          0.1818181818181818,
+          0.2222222222222222
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "logistic_regression/word": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 1,
+        "selected_index": 3,
+        "params": {
+          "classifier__alpha": 1.0,
+          "tfidf__ngram_range": [
+            1,
+            2
+          ]
+        },
+        "mean_macro_f1": 0.2222222222222222,
+        "std_macro_f1": 0.0,
+        "fold_macro_f1": [
+          0.2222222222222222,
+          0.2222222222222222,
+          0.2222222222222222
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "logistic_regression/char": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 2,
+        "selected_index": 2,
+        "params": {
+          "classifier__alpha": 1.0,
+          "tfidf__ngram_range": [
+            3,
+            4
+          ]
+        },
+        "mean_macro_f1": 0.20875420875420872,
+        "std_macro_f1": 0.019046647304688153,
+        "fold_macro_f1": [
+          0.1818181818181818,
+          0.2222222222222222,
+          0.2222222222222222
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    },
+    "linear_svm/word": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 4,
+        "selected_index": 0,
+        "params": {
+          "classifier__C": 0.5,
+          "tfidf__ngram_range": [
+            1,
+            1
+          ]
+        },
+        "mean_macro_f1": 0.1791245791245791,
+        "std_macro_f1": 0.03633868703900886,
+        "fold_macro_f1": [
+          0.1818181818181818,
+          0.13333333333333333,
+          0.2222222222222222
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.4166666666666667,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.3333333333333333,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1": 0.6666666666666666,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.25,
+            "recall": 0.5,
+            "f1": 0.3333333333333333,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            1
+          ]
+        ]
+      }
+    },
+    "linear_svm/char": {
+      "cv": {
+        "candidates": 4,
+        "first_place_count": 4,
+        "selected_index": 0,
+        "params": {
+          "classifier__C": 0.5,
+          "tfidf__ngram_range": [
+            3,
+            4
+          ]
+        },
+        "mean_macro_f1": 0.1494949494949495,
+        "std_macro_f1": 0.022855976765625768,
+        "fold_macro_f1": [
+          0.1818181818181818,
+          0.13333333333333333,
+          0.13333333333333333
+        ]
+      },
+      "validation": {
+        "samples": 6,
+        "label_order": [
+          "negative",
+          "neutral",
+          "positive"
+        ],
+        "accuracy": 0.3333333333333333,
+        "macro_precision": 0.1111111111111111,
+        "macro_recall": 0.3333333333333333,
+        "macro_f1": 0.16666666666666666,
+        "per_class": {
+          "negative": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "neutral": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1": 0.0,
+            "support": 2
+          },
+          "positive": {
+            "precision": 0.3333333333333333,
+            "recall": 1.0,
+            "f1": 0.5,
+            "support": 2
+          }
+        },
+        "confusion_matrix": [
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ],
+          [
+            0,
+            0,
+            2
+          ]
+        ]
+      }
+    }
+  }
+}

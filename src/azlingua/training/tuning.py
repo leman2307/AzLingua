@@ -50,14 +50,14 @@ def synthetic_pairs():
     return tuple(np.asarray(column) for column in zip(*rows))
 
 
-def grouped_folds(labels, groups, n_splits=3):
+def grouped_folds(labels, groups, n_splits=3, *, seed=RANDOM_SEED):
     """Validate the exact indices that all searches will reuse."""
     y, g = np.asarray(labels), np.asarray(groups)
     if y.ndim != 1 or y.shape != g.shape or set(y) != set(LABELS):
         raise ValueError("Expected aligned groups and all three sentiment classes")
     if any(len(set(g[y == label])) < n_splits for label in LABELS):
         raise ValueError("Too few independent groups per class")
-    cv = StratifiedGroupKFold(n_splits, shuffle=True, random_state=RANDOM_SEED)
+    cv = StratifiedGroupKFold(n_splits, shuffle=True, random_state=seed)
     folds = list(cv.split(np.zeros(len(y)), y, g))
     for train, held in folds:
         if set(g[train]) & set(g[held]):
