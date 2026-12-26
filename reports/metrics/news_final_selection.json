@@ -1,0 +1,22 @@
+{
+  "dataset": "az_news_sentiment",
+  "version": 1,
+  "dataset_sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+  "assignment_sha256": "49dd18112d867320b08189731e33a8c8dfea99052cbf17611b5ec74a21595367",
+  "experiment_sha256": "b59c5f6a02b04039c8716d81795a20d41bca1d37671a50cda39c2bee287785a7",
+  "comparison_sha256": "416fe3ca431ae131de0fcd239e21091db2fb25a43333898ec1eb7ddb010a2e5b",
+  "policy": "Highest validation macro F1 among six TF-IDF pipelines, then model ID ascending",
+  "model": "linear_svm/char",
+  "params": {
+    "classifier__C": 0.5,
+    "tfidf__ngram_range": [
+      3,
+      5
+    ]
+  },
+  "seed": 42,
+  "fit_split": "train",
+  "validation_macro_f1": 0.8008951066731388,
+  "dummy_validation_macro_f1": 0.1716833890746934,
+  "beats_dummy_on_validation": true
+}

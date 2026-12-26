@@ -10,7 +10,13 @@ and deep learning models for Azerbaijani text analysis.
 
 ## Project Status
 
-**V1.0 — Traditional NLP is in development.** The sentiment pipeline includes
+<!-- AZLINGUA-V1-START -->
+**AzLingua v1.0.0** classifies the event tone of Azerbaijani news headlines as negative, neutral or positive. The selected pipeline was `linear_svm/char`. It scored **0.8211 macro F1** and **82.17% accuracy** on 443 held-out headlines.
+
+[Model card](docs/news_model_card.md) · [Reproduce locally](docs/news_reproduction.md) · [Held-out results](reports/metrics/news_heldout_evaluation.json)
+<!-- AZLINGUA-V1-END -->
+
+**V1.0 — Traditional NLP** The sentiment pipeline includes
 [group-aware data preparation](docs/dataset_selection.md), a development
 loader and shared evaluation metrics. Multinomial Naive Bayes, Logistic
 Regression and Linear SVM each run with word and character TF-IDF.
@@ -137,7 +143,7 @@ should explicitly receive `random_state=RANDOM_SEED`.
 
 ## Models
 
-### Traditional Machine Learning (verified on synthetic data)
+### Traditional Machine Learning
 
 - Dummy Classifier
 - Multinomial Naive Bayes
@@ -169,7 +175,7 @@ should explicitly receive `random_state=RANDOM_SEED`.
 
 ## Development Roadmap
 
-- [ ] V1.0 — Traditional NLP
+- [x] V1.0 — Traditional NLP
 - [ ] V2.0 — Deep Learning
 - [ ] V3.0 — Transformers
 - [ ] V4.0 — NLP Intelligence System

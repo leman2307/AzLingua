@@ -1,0 +1,59 @@
+{
+  "dataset": "az_news_sentiment",
+  "version": 1,
+  "dataset_sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+  "sample_sha256": "a9f40c08e1aeac8c39f3d97d3065cb567393cc2f30ccb8f694594697c1ad1a5c",
+  "seed": 42,
+  "per_class": 10,
+  "protocol": "event_then_opinion_v1",
+  "status": "PASS",
+  "rows": 2955,
+  "groups": 2934,
+  "train_only_rows": 45,
+  "assignment_sha256": "49dd18112d867320b08189731e33a8c8dfea99052cbf17611b5ec74a21595367",
+  "method": "Bidirectional SequenceMatcher on normalized keys, autojunk=False",
+  "threshold": 0.95,
+  "total_pairs": 2031008,
+  "total_matches": 0,
+  "comparisons": {
+    "train_vs_validation": {
+      "shared_values": {
+        "source_id": 0,
+        "group_id": 0,
+        "text": 0,
+        "key": 0,
+        "token_key": 0
+      },
+      "pairs_considered": 918192,
+      "pairs_scored": 1,
+      "near_matches": 0,
+      "matches": []
+    },
+    "train_vs_test": {
+      "shared_values": {
+        "source_id": 0,
+        "group_id": 0,
+        "text": 0,
+        "key": 0,
+        "token_key": 0
+      },
+      "pairs_considered": 916124,
+      "pairs_scored": 2,
+      "near_matches": 0,
+      "matches": []
+    },
+    "validation_vs_test": {
+      "shared_values": {
+        "source_id": 0,
+        "group_id": 0,
+        "text": 0,
+        "key": 0,
+        "token_key": 0
+      },
+      "pairs_considered": 196692,
+      "pairs_scored": 0,
+      "near_matches": 0,
+      "matches": []
+    }
+  }
+}

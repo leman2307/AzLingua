@@ -1,0 +1,16 @@
+{
+  "dataset_id": "az_news_sentiment",
+  "name": "Azerbaijani News Sentiment Dataset",
+  "author": "Raul Bahramzade",
+  "source_url": "https://www.kaggle.com/datasets/raullte/azerbaijani-news-sentiment-dataset",
+  "repository": "raullte/azerbaijani-news-sentiment-dataset",
+  "version": 1,
+  "version_published_utc": "2025-08-29T17:45:42.183Z",
+  "license_metadata": "MIT",
+  "filename": "labeled-sentiment.csv",
+  "expected_size_bytes": 205905,
+  "sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+  "columns": ["sentiment", "text"],
+  "rows": 2958,
+  "label_counts": {"Negative": 999, "Neutral": 930, "Positive": 1029}
+}

@@ -1,0 +1,51 @@
+{
+  "dataset": "az_news_sentiment",
+  "version": 1,
+  "dataset_sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+  "seed": 42,
+  "target_ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "candidate_char_trigram_cosine": 0.55,
+  "sequence_matcher_threshold": 0.95,
+  "candidate_search": "Approximate. Independent cross-split audit pending.",
+  "candidate_pairs": 1837,
+  "matched_pairs": 21,
+  "rows": 2955,
+  "groups": 2934,
+  "multirow_groups": 21,
+  "mixed_label_groups": 8,
+  "reviewed_rows": 30,
+  "train_only_rows": 45,
+  "splits": {
+    "train": {
+      "rows": 2068,
+      "groups": 2047,
+      "classes": {
+        "negative": 698,
+        "neutral": 650,
+        "positive": 720
+      }
+    },
+    "validation": {
+      "rows": 444,
+      "groups": 444,
+      "classes": {
+        "negative": 150,
+        "neutral": 140,
+        "positive": 154
+      }
+    },
+    "test": {
+      "rows": 443,
+      "groups": 443,
+      "classes": {
+        "negative": 150,
+        "neutral": 139,
+        "positive": 154
+      }
+    }
+  }
+}

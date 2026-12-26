@@ -1,0 +1,75 @@
+{
+  "dataset": "az_news_sentiment",
+  "version": 1,
+  "dataset_sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+  "sample_sha256": "a9f40c08e1aeac8c39f3d97d3065cb567393cc2f30ccb8f694594697c1ad1a5c",
+  "seed": 42,
+  "per_class": 10,
+  "protocol": "event_then_opinion_v1",
+  "target": "headline event tone",
+  "rows": 2955,
+  "classes": {
+    "negative": 998,
+    "neutral": 929,
+    "positive": 1028
+  },
+  "protected_rows": 30,
+  "cleaning_changed_rows": 128,
+  "characters": {
+    "min": 15,
+    "median": 51.0,
+    "mean": 51.511,
+    "p95": 75.0,
+    "max": 94
+  },
+  "tokens": {
+    "min": 2,
+    "median": 6.0,
+    "mean": 6.228,
+    "p95": 9.0,
+    "max": 12
+  },
+  "tokens_by_class": {
+    "negative": {
+      "min": 2,
+      "median": 6.0,
+      "mean": 6.111,
+      "p95": 9.0,
+      "max": 12
+    },
+    "neutral": {
+      "min": 2,
+      "median": 6.0,
+      "mean": 6.277,
+      "p95": 9.0,
+      "max": 11
+    },
+    "positive": {
+      "min": 2,
+      "median": 6.0,
+      "mean": 6.297,
+      "p95": 9.0,
+      "max": 11
+    }
+  },
+  "total_tokens": 18403,
+  "distinct_tokens": 4758,
+  "repeated_token_sequences": 0,
+  "top_tokens": {
+    "yeni": 767,
+    "üçün": 201,
+    "beynəlxalq": 166,
+    "bakıda": 140,
+    "ilə": 139,
+    "edildi": 134,
+    "milli": 124,
+    "etdi": 120,
+    "azərbaycanda": 119,
+    "təhsil": 109,
+    "dövlət": 106,
+    "azərbaycan": 105,
+    "bağlı": 100,
+    "azərbaycanın": 100,
+    "edir": 95
+  }
+}

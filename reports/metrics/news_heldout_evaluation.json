@@ -1,0 +1,80 @@
+{
+  "task": "Azerbaijani news headline event tone",
+  "evaluation_split": "test",
+  "selection_sha256": "60dd1df5937aec395e885c317cd0094c2f2934332de01a6222d182548b524462",
+  "selection": {
+    "dataset": "az_news_sentiment",
+    "version": 1,
+    "dataset_sha256": "8569788df8af1db049eb3ee0728faa634f2ad71f323b0978e8b7cf5cf9f7b8cd",
+    "assignment_sha256": "49dd18112d867320b08189731e33a8c8dfea99052cbf17611b5ec74a21595367",
+    "experiment_sha256": "b59c5f6a02b04039c8716d81795a20d41bca1d37671a50cda39c2bee287785a7",
+    "comparison_sha256": "416fe3ca431ae131de0fcd239e21091db2fb25a43333898ec1eb7ddb010a2e5b",
+    "policy": "Highest validation macro F1 among six TF-IDF pipelines, then model ID ascending",
+    "model": "linear_svm/char",
+    "params": {
+      "classifier__C": 0.5,
+      "tfidf__ngram_range": [
+        3,
+        5
+      ]
+    },
+    "seed": 42,
+    "fit_split": "train",
+    "validation_macro_f1": 0.8008951066731388,
+    "dummy_validation_macro_f1": 0.1716833890746934,
+    "beats_dummy_on_validation": true
+  },
+  "train_rows": 2068,
+  "validation_rows": 444,
+  "test_rows": 443,
+  "test_groups": 443,
+  "metrics": {
+    "samples": 443,
+    "label_order": [
+      "negative",
+      "neutral",
+      "positive"
+    ],
+    "accuracy": 0.8216704288939052,
+    "macro_precision": 0.8221519910536296,
+    "macro_recall": 0.8209002667995474,
+    "macro_f1": 0.821138866536967,
+    "per_class": {
+      "negative": {
+        "precision": 0.8343949044585988,
+        "recall": 0.8733333333333333,
+        "f1": 0.8534201954397395,
+        "support": 150
+      },
+      "neutral": {
+        "precision": 0.8320610687022901,
+        "recall": 0.7841726618705036,
+        "f1": 0.8074074074074075,
+        "support": 139
+      },
+      "positive": {
+        "precision": 0.8,
+        "recall": 0.8051948051948052,
+        "f1": 0.8025889967637541,
+        "support": 154
+      }
+    },
+    "confusion_matrix": [
+      [
+        131,
+        7,
+        12
+      ],
+      [
+        11,
+        109,
+        19
+      ],
+      [
+        15,
+        15,
+        124
+      ]
+    ]
+  }
+}
